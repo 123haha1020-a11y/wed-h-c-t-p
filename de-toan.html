@@ -706,14 +706,11 @@
             document.getElementById('generalFeedback').textContent = fb;
 
             // Tự động lưu sang Bảng Vàng Trang Chủ để khoe điểm
-            const flexRecords = JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
-            flexRecords.unshift({
+            FlexAPI.postScore({
                 name: `${name} (${cls})`,
                 examTitle: "Giữa Kì I - Toán 7",
-                score: total,
-                time: new Date().toLocaleString('vi-VN')
+                score: total
             });
-            localStorage.setItem('examFlexHistory', JSON.stringify(flexRecords.slice(0, 20)));
 
             const resultSec = document.getElementById('resultSection');
             resultSec.classList.remove('hidden');
@@ -777,5 +774,6 @@
             if (window.MathJax) MathJax.typesetPromise();
         };
     </script>
+    <script src="/flex-api.js"></script>
 </body>
 </html>
