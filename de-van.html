@@ -570,14 +570,11 @@
             // Hiển thị bảng tổng kết & cuộn xuống
             
             // Tự động lưu sang Bảng Vàng Trang Chủ để khoe điểm
-            const flexRecords = JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
-            flexRecords.unshift({
+            FlexAPI.postScore({
                 name: `${name} (${cls})`,
                 examTitle: "Ngữ Văn: Chiếc lá mùa thu",
-                score: finalScore,
-                time: new Date().toLocaleString('vi-VN')
+                score: finalScore
             });
-            localStorage.setItem('examFlexHistory', JSON.stringify(flexRecords.slice(0, 20)));
 
             const resultSection = document.getElementById('resultSection');
             resultSection.classList.remove('hidden');
@@ -647,5 +644,6 @@
             startTimer();
         };
     </script>
+    <script src="/flex-api.js"></script>
 </body>
 </html>

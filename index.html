@@ -214,11 +214,11 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-black text-slate-900">🏅 Danh Sách Khoe Điểm Chung</h2>
-            <p class="text-xs text-slate-500">Bấm vào từng người để xem lại thiệp điểm ngay phía trên</p>
+            <p class="text-xs text-slate-500">Điểm đăng từ mọi máy đều hiện ở đây • Bấm vào từng người để xem lại thiệp điểm ngay phía trên</p>
           </div>
           <div class="flex gap-3">
             <button onclick="exportAllScoresText()" class="text-xs font-bold text-blue-600 hover:underline">📋 Copy bảng điểm</button>
-            <button onclick="clearHistory()" class="text-xs font-bold text-rose-600 hover:underline">🗑️ Xóa danh sách</button>
+            <button onclick="refreshScores()" class="text-xs font-bold text-emerald-600 hover:underline">🔄 Làm mới</button>
           </div>
         </div>
 
@@ -239,6 +239,7 @@
     Hệ thống luyện thi tự động & Góc flex điểm trực tuyến
   </footer>
 
+  <script src="/flex-api.js"></script>
   <script>
     let currentSubject = 'all';
     let currentTerm = 'all';
@@ -332,31 +333,70 @@
       }
     }
 
+    let sharedScores = [];
+    let sharedLoaded = false;
+    let sharedError = false;
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('vi-VN');
+    }
+
     function getSavedHistory() {
-      return JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
+      return FlexAPI.getHistory();
+    }
+
+    async function loadSharedScores() {
+      try {
+        sharedScores = await FlexAPI.fetchScores();
+        sharedError = false;
+      } catch (e) {
+        sharedError = true;
+      }
+      sharedLoaded = true;
+      renderLeaderboard();
+    }
+
+    function renderHistorySelect() {
+      const list = getSavedHistory();
+      const select = document.getElementById('savedResultSelect');
+      if (list.length === 0) {
+        select.innerHTML = '<option value="">-- Chưa có bài thi nào --</option>';
+        return;
+      }
+      select.innerHTML = list.map((item, idx) =>
+        `<option value="${idx}">${escapeHtml(item.name)} — ${escapeHtml(item.examTitle)} (${escapeHtml(item.score)}/10)</option>`
+      ).join('');
     }
 
     function renderLeaderboard() {
-      const list = getSavedHistory();
-      document.getElementById('totalScoreCountBadge').textContent = list.length;
+      document.getElementById('totalScoreCountBadge').textContent = sharedScores.length;
+      renderHistorySelect();
 
-      const select = document.getElementById('savedResultSelect');
       const leaderboard = document.getElementById('leaderboardContainer');
       const query = (document.getElementById('searchFlexerInput')?.value || '').toLowerCase().trim();
+      const box = html => `<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">${html}</div>`;
 
-      if (list.length === 0) {
-        select.innerHTML = '<option value="">-- Chưa có bài thi nào --</option>';
-        leaderboard.innerHTML = '<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">Chưa có ai khoe điểm. Hãy làm bài thi thử hoặc nhập điểm rồi bấm <strong>Đăng Khoe Điểm Lên Bảng</strong>!</div>';
+      if (!sharedLoaded) {
+        leaderboard.innerHTML = box('⏳ Đang tải bảng điểm chung...');
+        return;
+      }
+      if (sharedError && sharedScores.length === 0) {
+        leaderboard.innerHTML = box('⚠️ Không tải được bảng điểm chung. Kiểm tra mạng rồi bấm <strong>🔄 Làm mới</strong>.');
+        return;
+      }
+      if (sharedScores.length === 0) {
+        leaderboard.innerHTML = box('Chưa có ai khoe điểm. Hãy làm bài thi thử hoặc nhập điểm rồi bấm <strong>Đăng Khoe Điểm Lên Bảng</strong>!');
         return;
       }
 
-      select.innerHTML = list.map((item, idx) =>
-        `<option value="${idx}">${item.name} — ${item.examTitle} (${item.score}/10)</option>`
-      ).join('');
-
-      const sorted = [...list]
-        .map((item, originalIdx) => ({ ...item, originalIdx }))
-        .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+      const sorted = [...sharedScores].sort((a, b) =>
+        (b.score - a.score) || (new Date(a.createdAt) - new Date(b.createdAt))
+      );
 
       const filtered = query
         ? sorted.filter(item =>
@@ -367,10 +407,11 @@
         : sorted;
 
       if (filtered.length === 0) {
-        leaderboard.innerHTML = `<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">Không tìm thấy người khoe điểm nào khớp với từ khóa "<strong>${query}</strong>".</div>`;
+        leaderboard.innerHTML = box(`Không tìm thấy người khoe điểm nào khớp với từ khóa "<strong>${escapeHtml(query)}</strong>".`);
         return;
       }
 
+      const mine = FlexAPI.getMine();
       leaderboard.innerHTML = filtered.map((item, rankIdx) => {
         let medal = `#${rankIdx + 1}`;
         let rowStyle = "bg-slate-50 border-slate-200";
@@ -378,37 +419,36 @@
         else if (rankIdx === 1) { medal = "🥈"; rowStyle = "bg-slate-100 border-slate-300"; }
         else if (rankIdx === 2) { medal = "🥉"; rowStyle = "bg-orange-50 border-orange-200"; }
 
-        const safeQuote = (item.quote || '').replace(/'/g, "\\'").replace(/"/g, "&quot;");
-        const safeName = (item.name || '').replace(/'/g, "\\'");
-        const safeExam = (item.examTitle || '').replace(/'/g, "\\'");
-        const safeTime = (item.time || '').replace(/'/g, "\\'");
-
+        const isMine = Boolean(mine[item.id]);
         return `
-          <div onclick="selectFromLeaderboard('${safeName}', '${safeExam}', ${item.score}, '${safeQuote}', '${safeTime}')"
+          <div data-score-id="${item.id}" onclick="selectFromLeaderboard(${item.id})"
             class="cursor-pointer border ${rowStyle} hover:border-amber-500 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 transition">
             <div class="flex items-center gap-3">
               <span class="text-xl font-black w-8 text-center">${medal}</span>
               <div>
-                <div class="font-extrabold text-sm sm:text-base text-slate-900">${item.name}</div>
-                <div class="text-xs text-slate-500">${item.examTitle} • ${item.time}</div>
-                ${item.quote ? `<div class="text-xs italic text-amber-900 mt-1">“${item.quote}”</div>` : ''}
+                <div class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(item.name)}${isMine ? ' <span class="ml-1 px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-[10px] font-black align-middle">BẠN</span>' : ''}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(item.examTitle)} • ${escapeHtml(formatTime(item.createdAt))}</div>
+                ${item.quote ? `<div class="text-xs italic text-amber-900 mt-1">“${escapeHtml(item.quote)}”</div>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-black text-base text-rose-600 shadow-sm">${item.score}/10</span>
+              <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-black text-base text-rose-600 shadow-sm">${escapeHtml(item.score)}/10</span>
               <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">Xem thiệp</span>
+              ${isMine ? `<button onclick="event.stopPropagation(); removeMyScore(${item.id})" class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold" title="Xóa điểm bạn đã đăng">🗑️</button>` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function selectFromLeaderboard(name, examTitle, score, quote, time) {
-      document.getElementById('flexName').value = name;
-      document.getElementById('flexSubject').value = examTitle;
-      document.getElementById('flexScore').value = score;
-      document.getElementById('flexQuote').value = quote || '';
-      renderFlexCard(time);
+    function selectFromLeaderboard(id) {
+      const item = sharedScores.find(s => s.id === id);
+      if (!item) return;
+      document.getElementById('flexName').value = item.name;
+      document.getElementById('flexSubject').value = item.examTitle;
+      document.getElementById('flexScore').value = item.score;
+      document.getElementById('flexQuote').value = item.quote || '';
+      renderFlexCard(formatTime(item.createdAt));
       document.getElementById('flexZone').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -429,32 +469,46 @@
       if (idx !== '') pickHistoryItem(parseInt(idx, 10));
     }
 
-    function saveManualFlex() {
+    let posting = false;
+    async function saveManualFlex() {
+      if (posting) return;
       const name = document.getElementById('flexName').value.trim() || 'Thí Sinh Xuất Sắc';
       const examTitle = document.getElementById('flexSubject').value.trim() || 'Đề Thi Thử';
       const rawScore = parseFloat(document.getElementById('flexScore').value);
       const score = Number.isNaN(rawScore) ? 9.5 : Math.min(10, Math.max(0, rawScore));
       const quote = document.getElementById('flexQuote').value.trim();
-      const nowStr = new Date().toLocaleString('vi-VN');
 
-      const list = getSavedHistory();
-      list.unshift({
-        name,
-        examTitle,
-        score,
-        quote,
-        time: nowStr
-      });
-      localStorage.setItem('examFlexHistory', JSON.stringify(list.slice(0, 50)));
-      renderLeaderboard();
-      renderFlexCard(nowStr);
-      showToast('🔥 Đã đăng khoe điểm lên danh sách chung!');
+      posting = true;
+      showToast('⏳ Đang đăng điểm lên bảng chung...');
+      const saved = await FlexAPI.postScore({ name, examTitle, score, quote });
+      posting = false;
+
+      if (saved) {
+        sharedScores.unshift(saved);
+        renderLeaderboard();
+        renderFlexCard(formatTime(saved.createdAt));
+        showToast('🔥 Đã đăng khoe điểm lên bảng chung — máy nào cũng thấy!');
+      } else {
+        renderLeaderboard();
+        showToast('⚠️ Chưa đăng được lên bảng chung (lỗi mạng). Thử lại nhé!');
+      }
+    }
+
+    async function removeMyScore(id) {
+      if (!confirm('Xóa điểm này khỏi bảng chung?')) return;
+      try {
+        await FlexAPI.deleteScore(id);
+        sharedScores = sharedScores.filter(s => s.id !== id);
+        renderLeaderboard();
+        showToast('🗑️ Đã xóa điểm của bạn khỏi bảng chung.');
+      } catch (e) {
+        showToast('⚠️ ' + e.message);
+      }
     }
 
     function exportAllScoresText() {
-      const list = getSavedHistory();
-      if (list.length === 0) return;
-      const sorted = [...list].sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+      if (sharedScores.length === 0) return;
+      const sorted = [...sharedScores].sort((a, b) => b.score - a.score);
       let text = "🏆 BẢNG ĐIỂM THI THỬ CHUNG:\n";
       sorted.forEach((item, idx) => {
         text += `${idx + 1}. ${item.name} — ${item.examTitle}: ${item.score}/10\n`;
@@ -464,9 +518,9 @@
       });
     }
 
-    function clearHistory() {
-      localStorage.removeItem('examFlexHistory');
-      renderLeaderboard();
+    function refreshScores() {
+      showToast('🔄 Đang làm mới bảng điểm...');
+      loadSharedScores();
     }
 
     function showToast(msg) {
@@ -491,6 +545,7 @@
 
     window.onload = function() {
       renderLeaderboard();
+      loadSharedScores();
 
       if (window.location.hash === '#flexZone') {
         switchMainTab('publicScores');
@@ -502,6 +557,14 @@
       } else {
         renderFlexCard();
       }
+
+      // Tự làm mới bảng chung để thấy điểm người khác vừa đăng
+      setInterval(() => {
+        if (document.visibilityState === 'visible') loadSharedScores();
+      }, 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') loadSharedScores();
+      });
     };
   </script>
 </body>
