@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Thử Toán 7 - Giữa Học Kì I</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax để hiển thị công thức toán học sắc nét -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fb;
+        }
+        .math-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        }
+        .option-card:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .option-selected {
+            border-color: #2563eb !important;
+            background-color: #dbeafe !important;
+            font-weight: 600;
+        }
+        .option-correct {
+            border-color: #10b981 !important;
+            background-color: #d1fae5 !important;
+            color: #065f46;
+        }
+        .option-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fee2e2 !important;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="math-gradient text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">← Trang chủ</a>
+                <div class="bg-blue-500/40 p-2.5 rounded-xl border border-blue-400/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-bold tracking-tight">KIỂM TRA GIỮA HỌC KỲ I - TOÁN 7</h1>
+                    <p class="text-xs text-blue-200">
+                        Trường THCS Quế Thuận • Năm học 2025 - 2026 • Nguồn: 
+                        <a href="https://thcs.toanmath.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">THCS.TOANMATH.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Đồng hồ đếm ngược 90 phút -->
+            <div class="flex items-center space-x-2.5 bg-blue-950/60 px-4 py-2 rounded-xl border border-blue-400/30">
+                <svg class="w-5 h-5 text-blue-300 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="timer" class="font-mono font-bold text-base sm:text-lg text-blue-100">90:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- Thông tin thí sinh & Ghi chú đề -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên học sinh:</label>
+                    <input type="text" id="studentName" placeholder="Nhập họ và tên..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-slate-50">
+                </div>
+                <div>
+                    <label for="studentClass" class="block text-sm font-semibold text-slate-700 mb-1">Lớp:</label>
+                    <input type="text" id="studentClass" placeholder="Ví dụ: 7/1..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-slate-50">
+                </div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs sm:text-sm text-blue-900 flex items-start space-x-2.5">
+                <span class="text-base">💡</span>
+                <div class="space-y-1">
+                    <p><strong>Lưu ý:</strong> Đề gồm <strong>12 câu Trắc nghiệm (3,0 điểm)</strong> và <strong>6 câu Tự luận (7,0 điểm)</strong>. Các công thức và hình vẽ bị ẩn khi tải file Word đã được khôi phục đầy đủ chuẩn chương trình Toán 7.</p>
+                    <p class="text-xs text-blue-700">📚 <strong>Nguồn đề & tài liệu tham khảo:</strong> <a href="https://thcs.toanmath.com/" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-blue-950">https://thcs.toanmath.com/</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN I: TRẮC NGHIỆM -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-blue-200 pb-2">
+                <h2 class="text-lg sm:text-xl font-extrabold text-blue-950">I. PHẦN TRẮC NGHIỆM (3,0 điểm)</h2>
+                <span class="text-xs sm:text-sm font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+                    Đã chọn: <span id="answeredCount">0/12</span> câu
+                </span>
+            </div>
+            <div id="mcqContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- PHẦN II: TỰ LUẬN -->
+        <section class="space-y-4">
+            <div class="border-b-2 border-indigo-200 pb-2">
+                <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950">II. PHẦN TỰ LUẬN (7,0 điểm)</h2>
+            </div>
+            <div id="essayContainer" class="space-y-5"></div>
+        </section>
+
+        <!-- Thanh nút nộp bài & làm lại -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 text-center sm:text-left">
+                Kiểm tra kỹ cả <strong>12 câu trắc nghiệm</strong> và <strong>6 câu tự luận</strong> trước khi nộp bài nhé!
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+                <button type="button" onclick="confirmReset()" 
+                    class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition w-full sm:w-auto">
+                    Làm lại từ đầu
+                </button>
+                <button type="button" onclick="gradeMathExam()" 
+                    class="px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-600/30 transition transform active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Nộp bài & Chấm điểm</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Khu vực hiển thị Kết quả & Phiếu điểm tổng hợp -->
+        <section id="resultSection" class="hidden bg-white rounded-3xl shadow-xl border-2 border-blue-500 overflow-hidden">
+            <div class="math-gradient text-white p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 bg-blue-950/50 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
+                    Phiếu kết quả kiểm tra giữa kì I
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">KẾT QUẢ BÀI THI TOÁN 7</h2>
+                <p class="text-blue-200 mt-1 text-sm" id="resultStudentInfo">Thí sinh: Học sinh • Lớp: 7</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                        <p class="text-xs font-bold text-blue-800 uppercase">Điểm Trắc Nghiệm</p>
+                        <p class="text-3xl font-extrabold text-blue-700 mt-1"><span id="mcqScoreDisplay">0.0</span> <span class="text-base font-semibold text-slate-400">/ 3.0</span></p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+                        <p class="text-xs font-bold text-indigo-800 uppercase">Điểm Tự Luận</p>
+                        <p class="text-3xl font-extrabold text-indigo-700 mt-1"><span id="essayScoreDisplay">0.0</span> <span class="text-base font-semibold text-slate-400">/ 7.0</span></p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4">
+                        <p class="text-xs font-bold text-emerald-800 uppercase">Tổng Điểm</p>
+                        <p class="text-4xl font-extrabold text-emerald-700 mt-1"><span id="totalScoreDisplay">0.0</span> <span class="text-base font-semibold text-slate-400">/ 10</span></p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nhận xét tổng quát:</p>
+                    <p id="generalFeedback" class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-3">
+                    <button type="button" onclick="copyResult()" 
+                        class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        <span>Sao chép kết quả & bài làm</span>
+                    </button>
+                    <a href="index.html#flexZone" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold rounded-xl transition flex items-center space-x-2 shadow-md">
+                        <span>🏆 Khoe điểm lấy le ngay →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-2">Thông báo</h3>
+            <p id="modalMessage" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+            <div id="modalActions" class="flex justify-end space-x-3"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Dữ liệu 12 câu Trắc Nghiệm (Đã khôi phục công thức chuẩn từ file gốc)
+         */
+        const mcqData = [
+            {
+                id: 1,
+                question: "Trong các câu sau, câu nào <strong>sai</strong>?",
+                options: [
+                    "A. Số hữu tỉ âm nhỏ hơn số hữu tỉ dương.",
+                    "B. Số $0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm.",
+                    "C. Tập hợp $\\mathbb{Q}$ gồm các số hữu tỉ dương, các số hữu tỉ âm và số $0$.",
+                    "D. Số nguyên âm không phải là số hữu tỉ âm."
+                ],
+                correct: 3, // D
+                explanation: "Mọi số nguyên âm đều viết được dưới dạng phân số $\\frac{a}{1}$ với $a < 0$ nên đều là số hữu tỉ âm. Do đó D sai."
+            },
+            {
+                id: 2,
+                question: "Số nào sau đây <strong>không phải</strong> số hữu tỉ?",
+                options: [
+                    "A. $-2,5$",
+                    "B. $25$",
+                    "C. $\\frac{-3}{7}$",
+                    "D. $\\sqrt{2}$"
+                ],
+                correct: 3, // D
+                explanation: "$\\sqrt{2} \\approx 1,4142135...$ là số thập phân vô hạn không tuần hoàn (số vô tỉ), không phải số hữu tỉ."
+            },
+            {
+                id: 3,
+                question: "Chu kỳ của số thập phân vô hạn tuần hoàn $0,151515...$ (hay $0,(15)$) là:",
+                options: [
+                    "A. $1$",
+                    "B. $5$",
+                    "C. $15$",
+                    "D. $0,15$"
+                ],
+                correct: 2, // C
+                explanation: "Chữ số lặp lại mãi mãi sau dấu phẩy là $15$, nên chu kỳ là $15$."
+            },
+            {
+                id: 4,
+                question: "Giá trị của biểu thức $2^4 : 2^2$ là:",
+                options: [
+                    "A. $16$",
+                    "B. $1$",
+                    "C. $4$",
+                    "D. $8$"
+                ],
+                correct: 2, // C
+                explanation: "$2^4 : 2^2 = 2^{4-2} = 2^2 = 4$."
+            },
+            {
+                id: 5,
+                question: "Căn bậc hai số học của $36$ là:",
+                options: [
+                    "A. $6$",
+                    "B. $-6$",
+                    "C. $\\pm 6$",
+                    "D. $18$"
+                ],
+                correct: 0, // A
+                explanation: "Căn bậc hai số học của số không âm $a$ là số không âm $x$ sao cho $x^2 = a$. Vì $6 > 0$ và $6^2 = 36$ nên $\\sqrt{36} = 6$."
+            },
+            {
+                id: 6,
+                question: "Số $\\sqrt{5}$ thuộc tập hợp số nào sau đây?",
+                options: [
+                    "A. $\\mathbb{Z}$",
+                    "B. $\\mathbb{R}$",
+                    "C. $\\mathbb{Q}$",
+                    "D. $\\mathbb{N}$"
+                ],
+                correct: 1, // B
+                explanation: "$\\sqrt{5}$ là số vô tỉ, mà số vô tỉ là một bộ phận của tập hợp số thực $\\mathbb{R}$."
+            },
+            {
+                id: 7,
+                question: "Giá trị của $|-7|$ bằng:",
+                options: [
+                    "A. $7$",
+                    "B. $-7$",
+                    "C. $\\pm 7$",
+                    "D. $0$"
+                ],
+                correct: 0, // A
+                explanation: "Giá trị tuyệt đối của một số âm là số đối của nó: $|-7| = 7$."
+            },
+            {
+                id: 8,
+                question: "Khẳng định nào sau đây là <strong>đúng</strong>?",
+                options: [
+                    "A. Hai góc đối đỉnh thì bù nhau.",
+                    "B. Hai góc đối đỉnh thì kề nhau.",
+                    "C. Hai góc bằng nhau thì đối đỉnh.",
+                    "D. Hai góc đối đỉnh thì bằng nhau."
+                ],
+                correct: 3, // D
+                explanation: "Theo tính chất hai góc đối đỉnh: Hai góc đối đỉnh thì bằng nhau."
+            },
+            {
+                id: 9,
+                question: "Trong hình vẽ bên dưới (tia $AD$ nằm giữa hai tia $AB, AC$ và $\\widehat{BAD} = \\widehat{DAC}$), tia phân giác của $\\widehat{BAC}$ là:",
+                svg: `<svg viewBox="0 0 220 120" class="w-48 h-28 mx-auto my-2 bg-slate-50 rounded-lg border border-slate-200">
+                        <line x1="30" y1="95" x2="190" y2="95" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="30" y1="95" x2="150" y2="20" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="30" y1="95" x2="185" y2="55" stroke="#2563eb" stroke-width="2" stroke-dasharray="4"/>
+                        <path d="M 65 95 A 35 35 0 0 0 62 86" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                        <path d="M 60 85 A 35 35 0 0 0 54 78" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                        <text x="16" y="102" font-size="12" font-weight="bold">A</text>
+                        <text x="194" y="99" font-size="12" font-weight="bold">C</text>
+                        <text x="152" y="18" font-size="12" font-weight="bold">B</text>
+                        <text x="188" y="56" font-size="12" font-weight="bold" fill="#2563eb">D</text>
+                      </svg>`,
+                options: [
+                    "A. Tia $AD$",
+                    "B. Tia $AB$",
+                    "C. Tia $AC$",
+                    "D. Tia $BC$"
+                ],
+                correct: 0, // A
+                explanation: "Tia $AD$ nằm giữa hai cạnh $AB, AC$ và chia góc thành hai phần bằng nhau nên $AD$ là tia phân giác."
+            },
+            {
+                id: 10,
+                question: "Cho điểm $B$ nằm ngoài đường thẳng $d$. Có bao nhiêu đường thẳng đi qua điểm $B$ và song song với đường thẳng $d$?",
+                options: [
+                    "A. $0$",
+                    "B. $1$",
+                    "C. $2$",
+                    "D. Vô số"
+                ],
+                correct: 1, // B
+                explanation: "Theo tiên đề Euclid: Qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó."
+            },
+            {
+                id: 11,
+                question: "Trong định lí: <em>\"Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia.\"</em> Ta có <strong>giả thiết</strong> là:",
+                options: [
+                    "A. \"nếu một đường thẳng vuông góc\".",
+                    "B. \"nó cũng vuông góc với đường thẳng kia\".",
+                    "C. \"một đường thẳng vuông góc với một trong hai đường thẳng song song\".",
+                    "D. \"nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia\"."
+                ],
+                correct: 2, // C
+                explanation: "Phần nằm giữa chữ \"Nếu\" và chữ \"thì\" là giả thiết của định lí."
+            },
+            {
+                id: 12,
+                question: "Cho hình vẽ bên dưới, biết $a // b$ và $\\widehat{A_1} = 55^\\circ$. Số đo góc $\\widehat{B_1}$ (đồng vị với $\\widehat{A_1}$) là:",
+                svg: `<svg viewBox="0 0 240 130" class="w-52 h-28 mx-auto my-2 bg-slate-50 rounded-lg border border-slate-200">
+                        <line x1="20" y1="40" x2="210" y2="40" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="20" y1="95" x2="210" y2="95" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="75" y1="115" x2="155" y2="15" stroke="#2563eb" stroke-width="2"/>
+                        <text x="10" y="36" font-size="12" font-style="italic">a</text>
+                        <text x="10" y="91" font-size="12" font-style="italic">b</text>
+                        <text x="122" y="34" font-size="11" font-weight="bold" fill="#ef4444">A₁ (55°)</text>
+                        <text x="80" y="89" font-size="11" font-weight="bold" fill="#2563eb">B₁ = ?</text>
+                      </svg>`,
+                options: [
+                    "A. $35^\\circ$",
+                    "B. $55^\\circ$",
+                    "C. $65^\\circ$",
+                    "D. $125^\\circ$"
+                ],
+                correct: 1, // B
+                explanation: "Vì $a // b$ nên hai góc đồng vị bằng nhau: $\\widehat{B_1} = \\widehat{A_1} = 55^\\circ$."
+            }
+        ];
+
+        /**
+         * Dữ liệu 6 câu Tự Luận (Kèm đáp án giải chi tiết và chấm điểm từ khóa thông minh)
+         */
+        const essayData = [
+            {
+                id: 1,
+                title: "Câu 1 (0,5 điểm)",
+                prompt: "So sánh hai số hữu tỉ: $\\frac{-3}{4}$ và $\\frac{-4}{5}$.",
+                maxScore: 0.5,
+                rows: 3,
+                placeholder: "Quy đồng mẫu số dương rồi so sánh tử số...",
+                solution: `Ta có: $\\frac{-3}{4} = \\frac{-15}{20}$ và $\\frac{-4}{5} = \\frac{-16}{20}$.<br>
+                           Vì $-15 > -16$ và $20 > 0$ nên $\\frac{-15}{20} > \\frac{-16}{20}$.<br>
+                           Vậy $\\frac{-3}{4} > \\frac{-4}{5}$.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase().replace(/\s+/g, '');
+                    if (!clean) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("-3/4>-4/5") || clean.includes("-15/20>-16/20") || clean.includes("-0,75>-0,8") || clean.includes("-0.75>-0.8")) {
+                        return { score: 0.5, note: "Chính xác! Bạn đã quy đồng/đổi số thập phân và so sánh đúng." };
+                    }
+                    if (clean.includes("20") || clean.includes("15") || clean.includes("16")) {
+                        return { score: 0.25, note: "Đã biết quy đồng mẫu số chung là 20 nhưng cần kết luận rõ dấu >." };
+                    }
+                    return { score: 0, note: "Chưa đúng kết quả so sánh. Đáp án đúng là -3/4 > -4/5." };
+                }
+            },
+            {
+                id: 2,
+                title: "Câu 2 (1,5 điểm)",
+                prompt: `Thực hiện phép tính (tính hợp lí nếu có thể):<br>
+                         a) $\\frac{-10}{3} - \\frac{2}{11} + \\frac{10}{3}$<br>
+                         b) $\\left(\\frac{1}{2}\\right)^2 + \\sqrt{16} - |-5|$<br>
+                         c) $202,5 \\cdot 3,2 + 202,5 \\cdot 5,8 + 202,5$`,
+                maxScore: 1.5,
+                rows: 5,
+                placeholder: "Trình bày lần lượt câu a, b, c...",
+                solution: `a) $\\frac{-10}{3} - \\frac{2}{11} + \\frac{10}{3} = \\left(\\frac{-10}{3} + \\frac{10}{3}\\right) - \\frac{2}{11} = 0 - \\frac{2}{11} = \\frac{-2}{11}$.<br>
+                           b) $\\left(\\frac{1}{2}\\right)^2 + \\sqrt{16} - |-5| = \\frac{1}{4} + 4 - 5 = \\frac{1}{4} - 1 = \\frac{-3}{4}$.<br>
+                           c) $202,5 \\cdot 3,2 + 202,5 \\cdot 5,8 + 202,5 \\cdot 1 = 202,5 \\cdot (3,2 + 5,8 + 1) = 202,5 \\cdot 10 = 2025$.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase().replace(/\s+/g, '');
+                    if (!clean) return { score: 0, note: "Chưa làm bài." };
+                    let score = 0;
+                    let notes = [];
+                    if (clean.includes("-2/11")) { score += 0.5; notes.push("Đúng câu a (-2/11)."); }
+                    if (clean.includes("-3/4") || clean.includes("-0,75") || clean.includes("-0.75")) { score += 0.5; notes.push("Đúng câu b (-3/4)."); }
+                    if (clean.includes("2025")) { score += 0.5; notes.push("Đúng câu c (2025)."); }
+                    
+                    if (score === 0) return { score: 0.25, note: "Chưa ra đúng đáp số các ý (-2/11; -3/4; 2025). Xem hướng dẫn giải bên dưới nhé." };
+                    return { score, note: notes.join(" ") };
+                }
+            },
+            {
+                id: 3,
+                title: "Câu 3 (1,0 điểm)",
+                prompt: "Tìm $x$, biết: $\\frac{3}{4} + \\frac{1}{4}x = \\frac{5}{2}$.",
+                maxScore: 1.0,
+                rows: 4,
+                placeholder: "Giải tìm x từng bước...",
+                solution: `$\\frac{3}{4} + \\frac{1}{4}x = \\frac{5}{2}$<br>
+                           $\\frac{1}{4}x = \\frac{5}{2} - \\frac{3}{4}$<br>
+                           $\\frac{1}{4}x = \\frac{10}{4} - \\frac{3}{4} = \\frac{7}{4}$<br>
+                           $x = \\frac{7}{4} : \\frac{1}{4} = 7$. Vậy $x = 7$.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase().replace(/\s+/g, '');
+                    if (!clean) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("x=7") || clean.includes("=7")) {
+                        return { score: 1.0, note: "Chính xác! Đáp số x = 7." };
+                    }
+                    if (clean.includes("7/4")) {
+                        return { score: 0.5, note: "Bạn tính đúng bước 1/4 x = 7/4, nhưng quên chia cho 1/4 để ra x = 7." };
+                    }
+                    return { score: 0, note: "Chưa đúng đáp số x = 7. Hãy đối chiếu với lời giải chi tiết." };
+                }
+            },
+            {
+                id: 4,
+                title: "Câu 4 (1,0 điểm)",
+                prompt: "Cho hai đường thẳng $xx'$ và $yy'$ cắt nhau tại điểm $O$ như hình vẽ. Hãy chỉ ra:<br>a) Các cặp góc kề bù.<br>b) Các cặp góc đối đỉnh.",
+                svg: `<svg viewBox="0 0 240 130" class="w-56 h-32 my-2 bg-slate-50 rounded-xl border border-slate-200">
+                        <line x1="25" y1="95" x2="215" y2="35" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="55" y1="20" x2="185" y2="110" stroke="#2563eb" stroke-width="2"/>
+                        <circle cx="120" cy="65" r="3" fill="#ef4444"/>
+                        <text x="14" y="100" font-size="12" font-weight="bold">x</text>
+                        <text x="218" y="38" font-size="12" font-weight="bold">x'</text>
+                        <text x="45" y="18" font-size="12" font-weight="bold" fill="#2563eb">y</text>
+                        <text x="188" y="116" font-size="12" font-weight="bold" fill="#2563eb">y'</text>
+                        <text x="115" y="54" font-size="12" font-weight="bold" fill="#ef4444">O</text>
+                      </svg>`,
+                maxScore: 1.0,
+                rows: 4,
+                placeholder: "a) Các cặp góc kề bù là...\nb) Các cặp góc đối đỉnh là...",
+                solution: `a) Các cặp góc kề bù (có 4 cặp): $\\widehat{xOy}$ và $\\widehat{yOx'}$; $\\widehat{yOx'}$ và $\\widehat{x'Oy'}$; $\\widehat{x'Oy'}$ và $\\widehat{y'Ox}$; $\\widehat{y'Ox}$ và $\\widehat{xOy}$.<br>
+                           b) Các cặp góc đối đỉnh (có 2 cặp): $\\widehat{xOy}$ và $\\widehat{x'Oy'}$; $\\widehat{xOy'}$ và $\\widehat{x'Oy}$.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    const hasKeBu = clean.includes("xoy") && (clean.includes("yox'") || clean.includes("x'oy"));
+                    const hasDoiDinh = clean.includes("x'oy'");
+                    if (hasKeBu && hasDoiDinh) {
+                        return { score: 1.0, note: "Tốt! Bạn đã liệt kê đúng các cặp góc kề bù và đối đỉnh." };
+                    } else if (hasKeBu || hasDoiDinh) {
+                        return { score: 0.5, note: "Đúng được một ý. Kiểm tra lại đủ 4 cặp kề bù và 2 cặp đối đỉnh nhé." };
+                    }
+                    return { score: 0.25, note: "Cần gọi tên góc bằng 3 chữ cái có đỉnh O ở giữa (ví dụ: góc xOy)." };
+                }
+            },
+            {
+                id: 5,
+                title: "Câu 5 (2,0 điểm)",
+                prompt: `Cho $\\widehat{xOy} = 70^\\circ$. Vẽ tia $Ox'$ là tia đối của tia $Ox$. Vẽ tia $Ot$ là tia phân giác của $\\widehat{x'Oy}$.<br>
+                         a) Tính số đo $\\widehat{x'Oy}$.<br>
+                         b) Tính số đo $\\widehat{tOy}$ và chứng minh rằng $\\widehat{xOt} = 125^\\circ$ (hoặc $\\widehat{tOy} = 55^\\circ$).`,
+                maxScore: 2.0,
+                rows: 5,
+                placeholder: "Vận dụng tính chất hai góc kề bù và tia phân giác để giải...",
+                solution: `a) Vì $Ox'$ là tia đối của tia $Ox$ nên $\\widehat{xOy}$ và $\\widehat{x'Oy}$ là hai góc kề bù:<br>
+                           $\\widehat{xOy} + \\widehat{x'Oy} = 180^\\circ \\Rightarrow 70^\\circ + \\widehat{x'Oy} = 180^\\circ \\Rightarrow \\widehat{x'Oy} = 180^\\circ - 70^\\circ = 110^\\circ$.<br>
+                           b) Vì $Ot$ là tia phân giác của $\\widehat{x'Oy}$ nên:<br>
+                           $\\widehat{tOy} = \\widehat{tOx'} = \\frac{\\widehat{x'Oy}}{2} = \\frac{110^\\circ}{2} = 55^\\circ$.<br>
+                           Suy ra $\\widehat{xOt} = \\widehat{xOy} + \\widehat{yOt} = 70^\\circ + 55^\\circ = 125^\\circ$.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase().replace(/\s+/g, '');
+                    if (!clean) return { score: 0, note: "Chưa làm bài." };
+                    let score = 0;
+                    let notes = [];
+                    if (clean.includes("110")) { score += 1.0; notes.push("Tính đúng góc x'Oy = 110°."); }
+                    if (clean.includes("55") || clean.includes("125")) { score += 1.0; notes.push("Tính đúng góc phân giác 55° / 125°."); }
+                    if (score === 0) return { score: 0.25, note: "Chưa ra số đo đúng (110° và 55°). Xem lời giải mẫu bên dưới." };
+                    return { score, note: notes.join(" ") };
+                }
+            },
+            {
+                id: 6,
+                title: "Câu 6 (1,0 điểm)",
+                prompt: "Để làm một cái bánh cần $2\\frac{3}{4}$ cốc bột. Hoa đã có $1\\frac{1}{2}$ cốc bột. Hỏi Hoa cần thêm bao nhiêu cốc bột nữa để vừa đủ làm được một cái bánh?",
+                maxScore: 1.0,
+                rows: 4,
+                placeholder: "Đổi hỗn số ra phân số rồi thực hiện phép trừ...",
+                solution: `Số cốc bột Hoa cần thêm là:<br>
+                           $2\\frac{3}{4} - 1\\frac{1}{2} = \\frac{11}{4} - \\frac{3}{2} = \\frac{11}{4} - \\frac{6}{4} = \\frac{5}{4} = 1\\frac{1}{4}$ (cốc bột).<br>
+                           Vậy Hoa cần thêm $\\frac{5}{4}$ (hay $1\\frac{1}{4}$; $1,25$) cốc bột nữa.`,
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase().replace(/\s+/g, '');
+                    if (!clean) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("5/4") || clean.includes("11/4") || clean.includes("1,25") || clean.includes("1.25")) {
+                        return { score: 1.0, note: "Chính xác! Hoa cần thêm 5/4 (hoặc 1,25) cốc bột." };
+                    }
+                    if (clean.includes("11/4") || clean.includes("3/2")) {
+                        return { score: 0.5, note: "Đã đổi đúng hỗn số ra phân số nhưng tính sai kết quả phép trừ." };
+                    }
+                    return { score: 0, note: "Chưa đúng. Đáp án là 2 3/4 - 1 1/2 = 5/4 cốc bột." };
+                }
+            }
+        ];
+
+        // Lưu lựa chọn trắc nghiệm của học sinh
+        const userMcqAnswers = {};
+
+        /**
+         * Render 12 câu Trắc Nghiệm
+         */
+        function renderMcq() {
+            const container = document.getElementById('mcqContainer');
+            container.innerHTML = mcqData.map(q => `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between" id="mcq-card-${q.id}">
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">Câu ${q.id}</span>
+                            <span id="mcq-status-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg"></span>
+                        </div>
+                        <p class="text-slate-800 font-medium text-sm sm:text-base mb-3 leading-relaxed">${q.question}</p>
+                        ${q.svg ? q.svg : ''}
+                    </div>
+                    <div class="space-y-2 mt-2">
+                        ${q.options.map((opt, idx) => `
+                            <button type="button" onclick="selectMcq(${q.id}, ${idx})" id="mcq-${q.id}-opt-${idx}"
+                                class="option-card w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-700 transition flex items-center">
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="mcq-exp-${q.id}" class="hidden mt-3 pt-3 border-t border-dashed border-slate-200 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
+                        <strong class="text-blue-800">Giải thích:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Render 6 câu Tự Luận
+         */
+        function renderEssay() {
+            const container = document.getElementById('essayContainer');
+            container.innerHTML = essayData.map(q => `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-900 text-xs font-bold rounded-lg">${q.title}</span>
+                        <span id="essay-badge-${q.id}" class="hidden px-3 py-1 rounded-lg text-xs font-bold"></span>
+                    </div>
+                    <div class="text-slate-800 font-medium text-sm sm:text-base mb-4 leading-relaxed">${q.prompt}</div>
+                    ${q.svg ? q.svg : ''}
+                    <textarea id="essay-ans-${q.id}" rows="${q.rows}" placeholder="${q.placeholder}"
+                        class="w-full p-3.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-slate-800 text-sm sm:text-base bg-slate-50/50"></textarea>
+                    
+                    <div id="essay-feedback-${q.id}" class="hidden mt-4 pt-4 border-t border-dashed border-slate-200 space-y-3 text-sm">
+                        <div class="flex items-start space-x-2">
+                            <span class="font-bold text-indigo-800 shrink-0">Đánh giá:</span>
+                            <span id="essay-note-${q.id}" class="text-slate-700"></span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                            <p class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1.5">Hướng dẫn giải chi tiết:</p>
+                            <div class="text-emerald-950 leading-relaxed space-y-1">${q.solution}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Chọn đáp án trắc nghiệm
+         */
+        let examSubmitted = false;
+        function selectMcq(qId, optIdx) {
+            if (examSubmitted) return;
+            userMcqAnswers[qId] = optIdx;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`mcq-${qId}-opt-${i}`);
+                btn.classList.remove('option-selected');
+            }
+            document.getElementById(`mcq-${qId}-opt-${optIdx}`).classList.add('option-selected');
+            document.getElementById('answeredCount').textContent = `${Object.keys(userMcqAnswers).length}/12`;
+        }
+
+        /**
+         * Đồng hồ 90 phút
+         */
+        let timeLeft = 90 * 60;
+        let timerInterval = null;
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    gradeMathExam(true);
+                    return;
+                }
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                document.getElementById('timer').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Modal tùy chỉnh
+         */
+        function showModal(title, msg, btns) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = msg;
+            const actions = document.getElementById('modalActions');
+            actions.innerHTML = '';
+            btns.forEach(b => {
+                const el = document.createElement('button');
+                el.textContent = b.text;
+                el.className = b.class;
+                el.onclick = b.action;
+                actions.appendChild(el);
+            });
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        /**
+         * Chấm điểm toàn bộ bài Toán 7
+         */
+        function gradeMathExam(force = false) {
+            if (!force) {
+                const mcqDone = Object.keys(userMcqAnswers).length;
+                if (mcqDone < 12) {
+                    showModal(
+                        "Xác nhận nộp bài",
+                        `Bạn mới làm ${mcqDone}/12 câu trắc nghiệm. Bạn vẫn muốn nộp bài ngay chứ?`,
+                        [
+                            { text: "Làm tiếp", class: "px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium", action: closeModal },
+                            { text: "Vẫn nộp bài", class: "px-4 py-2 rounded-xl bg-blue-600 text-white font-bold", action: () => { closeModal(); gradeMathExam(true); } }
+                        ]
+                    );
+                    return;
+                }
+            }
+
+            examSubmitted = true;
+            clearInterval(timerInterval);
+
+            // 1. Chấm Trắc Nghiệm (3.0 điểm)
+            let mcqScore = 0;
+            mcqData.forEach(q => {
+                const chosen = userMcqAnswers[q.id];
+                const statusBadge = document.getElementById(`mcq-status-${q.id}`);
+                statusBadge.classList.remove('hidden');
+
+                // Tô màu đáp án đúng
+                document.getElementById(`mcq-${q.id}-opt-${q.correct}`).classList.add('option-correct');
+
+                if (chosen === q.correct) {
+                    mcqScore += 0.25;
+                    statusBadge.textContent = "+0,25 đ";
+                    statusBadge.classList.add('bg-emerald-100', 'text-emerald-800');
+                } else {
+                    if (chosen !== undefined) {
+                        document.getElementById(`mcq-${q.id}-opt-${chosen}`).classList.add('option-wrong');
+                    }
+                    statusBadge.textContent = "0 đ";
+                    statusBadge.classList.add('bg-rose-100', 'text-rose-800');
+                }
+                document.getElementById(`mcq-exp-${q.id}`).classList.remove('hidden');
+            });
+
+            // 2. Chấm Tự Luận (7.0 điểm)
+            let essayScore = 0;
+            essayData.forEach(q => {
+                const ans = document.getElementById(`essay-ans-${q.id}`).value;
+                const res = q.evaluate(ans);
+                essayScore += res.score;
+
+                const badge = document.getElementById(`essay-badge-${q.id}`);
+                badge.textContent = `Đạt: ${res.score.toFixed(2).replace(/\.00$/, '.0')} / ${q.maxScore.toFixed(1)} đ`;
+                badge.classList.remove('hidden');
+                badge.classList.add(res.score === q.maxScore ? 'bg-emerald-100 text-emerald-800' : (res.score > 0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'));
+
+                document.getElementById(`essay-note-${q.id}`).textContent = res.note;
+                document.getElementById(`essay-feedback-${q.id}`).classList.remove('hidden');
+            });
+
+            const total = Math.round((mcqScore + essayScore) * 100) / 100;
+            document.getElementById('mcqScoreDisplay').textContent = mcqScore.toFixed(2).replace(/\.00$/, '.0');
+            document.getElementById('essayScoreDisplay').textContent = essayScore.toFixed(2).replace(/\.00$/, '.0');
+            document.getElementById('totalScoreDisplay').textContent = total.toFixed(2).replace(/\.00$/, '.0');
+
+            const name = document.getElementById('studentName').value.trim() || "Học sinh";
+            const cls = document.getElementById('studentClass').value.trim() || "7";
+            document.getElementById('resultStudentInfo').textContent = `Thí sinh: ${name} • Lớp: ${cls}`;
+
+            let fb = "";
+            if (total >= 8.5) fb = "Xuất sắc! Em nắm rất vững kiến thức đại số số hữu tỉ và hình học đường thẳng song song.";
+            else if (total >= 6.5) fb = "Khá tốt! Em làm tốt các phép tính cơ bản, cần rèn thêm cách trình bày lập luận hình học chặt chẽ.";
+            else if (total >= 5.0) fb = "Đạt yêu cầu. Em hãy xem kỹ phần giải thích trắc nghiệm và hướng dẫn giải tự luận để khắc phục lỗi sai nhé.";
+            else fb = "Cần ôn tập thêm! Hãy làm lại đề này sau khi đọc kỹ hướng dẫn giải từng câu bên trên.";
+            document.getElementById('generalFeedback').textContent = fb;
+
+            
+            // Tự động lưu sang Bảng Vàng Trang Chủ để khoe điểm
+            const flexRecords = JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
+            flexRecords.unshift({
+                name: `${name} (${cls})`,
+                examTitle: "Giữa Kì I - Toán 7",
+                score: total,
+                time: new Date().toLocaleString('vi-VN')
+            });
+            localStorage.setItem('examFlexHistory', JSON.stringify(flexRecords.slice(0, 20)));
+
+            const resultSec = document.getElementById('resultSection');
+            resultSec.classList.remove('hidden');
+            resultSec.scrollIntoView({ behavior: 'smooth' });
+
+            if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        function confirmReset() {
+            showModal(
+                "Làm lại đề Toán 7?",
+                "Toàn bộ đáp án đã chọn và bài tự luận sẽ được xóa.",
+                [
+                    { text: "Hủy", class: "px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium", action: closeModal },
+                    { text: "Đồng ý", class: "px-4 py-2 rounded-xl bg-rose-600 text-white font-bold", action: () => {
+                        closeModal();
+                        examSubmitted = false;
+                        for (let k in userMcqAnswers) delete userMcqAnswers[k];
+                        document.getElementById('answeredCount').textContent = "0/12";
+                        renderMcq();
+                        renderEssay();
+                        document.getElementById('resultSection').classList.add('hidden');
+                        timeLeft = 90 * 60;
+                        startTimer();
+                        if (window.MathJax) MathJax.typesetPromise();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                ]
+            );
+        }
+
+        function copyResult() {
+            const name = document.getElementById('studentName').value.trim() || "Học sinh";
+            const cls = document.getElementById('studentClass').value.trim() || "7";
+            const total = document.getElementById('totalScoreDisplay').textContent;
+            const mcq = document.getElementById('mcqScoreDisplay').textContent;
+            const essay = document.getElementById('essayScoreDisplay').textContent;
+
+            let text = `KẾT QUẢ KIỂM TRA GIỮA KÌ I - TOÁN 7\nNguồn đề: https://thcs.toanmath.com/\nThí sinh: ${name} - Lớp: ${cls}\nTổng điểm: ${total}/10 (Trắc nghiệm: ${mcq}/3.0 | Tự luận: ${essay}/7.0)\n-----------------------------------\n`;
+            essayData.forEach(q => {
+                const ans = document.getElementById(`essay-ans-${q.id}`).value.trim() || "(Bỏ trống)";
+                text += `${q.title}: ${ans}\n\n`;
+            });
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            showModal("Đã sao chép!", "Kết quả và bài làm Toán 7 đã được lưu vào bộ nhớ tạm.", [
+                { text: "Đóng", class: "px-4 py-2 rounded-xl bg-blue-600 text-white font-medium", action: closeModal }
+            ]);
+        }
+
+        window.onload = function() {
+            renderMcq();
+            renderEssay();
+            startTimer();
+            if (window.MathJax) MathJax.typesetPromise();
+        };
+    </script>
+</body>
+</html>

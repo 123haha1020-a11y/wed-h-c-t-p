@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Thử Ngữ Văn & Chấm Điểm Tự Động</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter & Merriweather cho văn học -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+        }
+        .poem-font {
+            font-family: 'Merriweather', serif;
+        }
+        /* Hiệu ứng lá rơi nhẹ nhàng ở nền */
+        .autumn-gradient {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="text-stone-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-amber-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">← Trang chủ</a>
+                <div class="bg-amber-500 p-2 rounded-xl shadow-inner">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">ĐỀ THI THỬ NGỮ VĂN</h1>
+                    <p class="text-xs text-amber-200">Tác phẩm: Chiếc lá mùa thu • Hệ thống chấm điểm thông minh</p>
+                </div>
+            </div>
+            
+            <!-- Đồng hồ đếm ngược -->
+            <div class="flex items-center space-x-3 bg-amber-800/80 px-4 py-2 rounded-xl border border-amber-600">
+                <svg class="w-5 h-5 text-amber-300 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="timer" class="font-mono font-bold text-base sm:text-lg text-amber-100">45:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        
+        <!-- Thông tin thí sinh -->
+        <section class="bg-white rounded-2xl shadow-sm border border-amber-200/80 p-5 sm:p-6 mb-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-800 mb-4 flex items-center">
+                <span class="w-2 h-2 bg-amber-600 rounded-full mr-2"></span>
+                Thông tin thí sinh làm bài
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="studentName" class="block text-sm font-medium text-stone-700 mb-1">Họ và tên học sinh:</label>
+                    <input type="text" id="studentName" placeholder="Nhập họ và tên của bạn..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-stone-50/50">
+                </div>
+                <div>
+                    <label for="studentClass" class="block text-sm font-medium text-stone-700 mb-1">Lớp / Trường:</label>
+                    <input type="text" id="studentClass" placeholder="Ví dụ: Lớp 6A1..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-stone-50/50">
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout 2 cột trên Desktop: Ngữ liệu bên trái (Sticky), Câu hỏi bên phải -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            
+            <!-- Cột trái: Văn bản ngữ liệu -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-2xl shadow-md border border-amber-200 overflow-hidden">
+                <div class="autumn-gradient px-6 py-4 border-b border-amber-200 flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-900">Ngữ liệu đọc hiểu</span>
+                    <span class="text-xl">🍂</span>
+                </div>
+                <div class="p-6 sm:p-8 bg-[#fffdf9]">
+                    <h3 class="poem-font text-xl sm:text-2xl font-bold text-center text-amber-900 mb-6">
+                        Chiếc lá mùa thu
+                    </h3>
+                    <div class="poem-font text-base sm:text-lg leading-relaxed text-stone-800 space-y-4 text-center">
+                        <p>
+                            Chiếc lá nhỏ xíu, vàng tươi,<br>
+                            Rơi trên vai bé, nhẹ ơi là nhẹ.<br>
+                            Bé cười nhặt lá đem khoe,<br>
+                            “Lá thu màu mật, cô xem đẹp không?”
+                        </p>
+                        <p>
+                            Gió thu hát khúc ru êm,<br>
+                            Chim non ríu rít gọi tên mùa vàng.<br>
+                            Mùa thu dịu mát hiền hòa,<br>
+                            Cho em múa hát cùng hoa ngoài vườn.
+                        </p>
+                    </div>
+                    <p class="text-right text-xs italic text-stone-500 mt-6 pt-4 border-t border-stone-100">
+                        (Chưa xác định rõ tác giả gốc; nguồn: phutho.edu.vn)
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Cột phải: Hệ thống 8 câu hỏi & Phiếu làm bài -->
+            <div class="lg:col-span-7 space-y-6" id="questionsContainer">
+                <!-- Các câu hỏi sẽ được render bằng JavaScript để quản lý state sạch sẽ -->
+            </div>
+
+        </div>
+
+        <!-- Nút Nộp bài & Làm lại -->
+        <div class="mt-8 bg-white rounded-2xl shadow-sm border border-amber-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-stone-600 text-center sm:text-left">
+                Hãy kiểm tra kỹ câu trả lời của cả <strong>8 câu hỏi</strong> trước khi bấm nộp bài nhé!
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+                <button type="button" id="resetBtn" onclick="confirmReset()" 
+                    class="px-5 py-3 rounded-xl border border-stone-300 text-stone-700 font-medium hover:bg-stone-100 transition w-full sm:w-auto">
+                    Làm lại từ đầu
+                </button>
+                <button type="button" id="submitBtn" onclick="gradeExam()" 
+                    class="px-8 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-lg shadow-amber-600/30 transition transform active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Nộp bài & Chấm điểm</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Khu vực hiển thị Kết quả & Phiếu điểm tổng hợp (Ẩn ban đầu) -->
+        <section id="resultSection" class="hidden mt-10 bg-white rounded-3xl shadow-xl border-2 border-amber-400 overflow-hidden transition-all">
+            <div class="bg-amber-700 text-white p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 bg-amber-800 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
+                    Kết quả đánh giá bài làm
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold" id="resultTitle">PHIẾU CHẤM ĐIỂM NGỮ VĂN</h2>
+                <p class="text-amber-200 mt-1" id="resultStudentInfo">Thí sinh: Khách • Lớp: Tự do</p>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- Bảng điểm tổng -->
+                <div class="flex flex-col sm:flex-row items-center justify-around bg-amber-50 rounded-2xl p-6 border border-amber-200 mb-6 gap-6">
+                    <div class="text-center">
+                        <p class="text-sm font-medium text-stone-500 uppercase">Tổng điểm đạt được</p>
+                        <div class="flex items-baseline justify-center mt-1">
+                            <span id="totalScoreDisplay" class="text-5xl font-extrabold text-amber-700">0.0</span>
+                            <span class="text-xl font-bold text-stone-400 ml-1">/ 10</span>
+                        </div>
+                    </div>
+                    <div class="h-12 w-px bg-amber-200 hidden sm:block"></div>
+                    <div class="text-center sm:text-left max-w-md">
+                        <p class="text-sm font-bold text-amber-900 uppercase mb-1">Lời phê chung của giáo viên:</p>
+                        <p id="generalFeedback" class="text-stone-700 text-sm sm:text-base leading-relaxed italic"></p>
+                    </div>
+                </div>
+
+                <!-- Nút sao chép kết quả -->
+                <div class="flex flex-wrap justify-end gap-3">
+                    <button type="button" onclick="copyResultToClipboard()" 
+                        class="px-4 py-2 bg-stone-800 hover:bg-stone-900 text-white text-sm font-medium rounded-xl transition flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        <span>Sao chép bài làm & điểm để gửi giáo viên</span>
+                    </button>
+                    <a href="index.html#flexZone" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-stone-950 text-sm font-extrabold rounded-xl transition flex items-center space-x-2 shadow-md">
+                        <span>🏆 Khoe điểm lấy le ngay →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal thông báo (Thay thế hoàn toàn alert/confirm) -->
+    <div id="customModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 transform transition-all">
+            <h3 id="modalTitle" class="text-lg font-bold text-stone-900 mb-2">Thông báo</h3>
+            <p id="modalMessage" class="text-stone-600 text-sm mb-6 leading-relaxed"></p>
+            <div id="modalActions" class="flex justify-end space-x-3">
+                <!-- Buttons injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Dữ liệu 8 câu hỏi theo đúng tài liệu gốc và rubric chấm điểm chi tiết
+         */
+        const examQuestions = [
+            {
+                id: 1,
+                title: "Câu 1 (1,0 điểm)",
+                question: "Đoạn thơ trên được viết theo thể thơ nào?",
+                maxScore: 1.0,
+                rows: 2,
+                placeholder: "Nhập thể thơ của đoạn trích...",
+                sampleAnswer: "Đoạn thơ trên được viết theo thể thơ lục bát.",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("lục bát")) {
+                        return { score: 1.0, note: "Chính xác! Bạn đã nhận diện đúng thể thơ lục bát truyền thống." };
+                    }
+                    return { score: 0, note: "Chưa đúng. Hãy đếm số tiếng trong từng cặp câu (6 tiếng - 8 tiếng) -> Thể thơ lục bát." };
+                }
+            },
+            {
+                id: 2,
+                title: "Câu 2 (1,0 điểm)",
+                question: "Xác định các hình ảnh thiên nhiên có trong đoạn thơ.",
+                maxScore: 1.0,
+                rows: 3,
+                placeholder: "Liệt kê các hình ảnh thiên nhiên xuất hiện trong bài thơ...",
+                sampleAnswer: "Các hình ảnh thiên nhiên có trong đoạn thơ: chiếc lá (nhỏ xíu, vàng tươi, màu mật), gió thu, chim non, hoa (ngoài vườn).",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    const keywords = [
+                        { key: ["lá", "chiếc lá"], label: "chiếc lá" },
+                        { key: ["gió", "gió thu"], label: "gió thu" },
+                        { key: ["chim", "chim non"], label: "chim non" },
+                        { key: ["hoa"], label: "hoa" }
+                    ];
+                    let found = [];
+                    keywords.forEach(item => {
+                        if (item.key.some(k => clean.includes(k))) found.push(item.label);
+                    });
+
+                    if (found.length >= 3) {
+                        return { score: 1.0, note: `Rất tốt! Bạn đã tìm được đầy đủ các hình ảnh thiên nhiên (${found.join(", ")}).` };
+                    } else if (found.length >= 1) {
+                        return { score: 0.5, note: `Bạn tìm được ${found.length}/4 hình ảnh (${found.join(", ")}). Cần bổ sung thêm cho đủ ý.` };
+                    }
+                    return { score: 0, note: "Chưa tìm thấy các hình ảnh thiên nhiên tiêu biểu trong bài (chiếc lá, gió thu, chim non, hoa)." };
+                }
+            },
+            {
+                id: 3,
+                title: "Câu 3 (1,0 điểm)",
+                question: "Tìm một từ láy có trong đoạn thơ.",
+                maxScore: 1.0,
+                rows: 2,
+                placeholder: "Ghi ra ít nhất một từ láy có trong văn bản...",
+                sampleAnswer: "Từ láy có trong đoạn thơ: “ríu rít” (ngoài ra có thể chấp nhận “nhỏ xíu” xét theo ngữ âm/mức độ).",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("ríu rít")) {
+                        return { score: 1.0, note: "Chính xác tuyệt đối! “Ríu rít” là từ láy tượng thanh rất sinh động." };
+                    }
+                    if (clean.includes("nhỏ xíu")) {
+                        return { score: 0.75, note: "Chấp nhận được, tuy nhiên từ láy chuẩn xác và tiêu biểu nhất trong bài là “ríu rít”." };
+                    }
+                    return { score: 0, note: "Chưa chính xác. Trong bài thơ có từ láy tượng thanh rất rõ là “ríu rít”." };
+                }
+            },
+            {
+                id: 4,
+                title: "Câu 4 (1,0 điểm)",
+                question: "Nội dung chính của bài thơ là gì?",
+                maxScore: 1.0,
+                rows: 3,
+                placeholder: "Nêu khái quát nội dung chính của đoạn thơ...",
+                sampleAnswer: "Bài thơ miêu tả vẻ đẹp tươi sáng, dịu mát, hiền hòa của thiên nhiên mùa thu và niềm vui hồn nhiên, trong trẻo của em bé khi hòa mình vào cảnh sắc mùa thu.",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    const hasAutumn = clean.includes("mùa thu") || clean.includes("thiên nhiên") || clean.includes("cảnh đẹp") || clean.includes("vẻ đẹp");
+                    const hasKid = clean.includes("bé") || clean.includes("em") || clean.includes("niềm vui") || clean.includes("hồn nhiên") || clean.includes("vui tươi");
+                    
+                    if (hasAutumn && hasKid) {
+                        return { score: 1.0, note: "Tốt! Bạn đã nắm bắt trọn vẹn cả bức tranh mùa thu và hình ảnh em bé vui tươi." };
+                    } else if (hasAutumn || hasKid) {
+                        return { score: 0.5, note: "Đúng được một nửa ý. Cần kết hợp cả vẻ đẹp của mùa thu và niềm vui của em bé." };
+                    }
+                    return { score: 0.25, note: "Diễn đạt còn chung chung, chưa nêu bật được bức tranh mùa thu và niềm vui của em bé." };
+                }
+            },
+            {
+                id: 5,
+                title: "Câu 5 (1,0 điểm)",
+                question: "Tác giả đã thể hiện cảm xúc như thế nào qua bài thơ?",
+                maxScore: 1.0,
+                rows: 3,
+                placeholder: "Nêu tình cảm, cảm xúc của tác giả gửi gắm trong bài thơ...",
+                sampleAnswer: "Tác giả thể hiện tình yêu thiên nhiên tha thiết, sự nâng niu vẻ đẹp bình dị của mùa thu cùng tình cảm yêu mến, trân trọng nét hồn nhiên, đáng yêu của trẻ thơ.",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    const emotionKeys = ["yêu", "mến", "trân trọng", "say mê", "nâng niu", "vui", "gắn bó", "ngợi ca", "cảm mến"];
+                    const targetKeys = ["thiên nhiên", "mùa thu", "bé", "trẻ thơ", "cuộc sống"];
+                    
+                    const hasEmotion = emotionKeys.some(k => clean.includes(k));
+                    const hasTarget = targetKeys.some(k => clean.includes(k));
+
+                    if (hasEmotion && hasTarget) {
+                        return { score: 1.0, note: "Chính xác! Bạn đã chỉ ra rõ tình cảm yêu mến thiên nhiên và trẻ thơ của tác giả." };
+                    } else if (hasEmotion || hasTarget) {
+                        return { score: 0.5, note: "Đã chạm đến ý nhưng cần nêu rõ sắc thái tình cảm (yêu mến, nâng niu...) dành cho đối tượng nào." };
+                    }
+                    return { score: 0.25, note: "Cần gọi tên cụ thể cảm xúc của tác giả: yêu mến, nâng niu vẻ đẹp mùa thu và trẻ thơ." };
+                }
+            },
+            {
+                id: 6,
+                title: "Câu 6 (1,0 điểm)",
+                question: "Chỉ ra một biện pháp tu từ có trong hai câu thơ sau:\n“Gió đưa qua lối nhỏ\nChơi trốn tìm cùng sương”",
+                maxScore: 1.0,
+                rows: 3,
+                placeholder: "Gọi tên biện pháp tu từ và chỉ ra từ ngữ thể hiện...",
+                sampleAnswer: "Biện pháp tu từ nhân hóa: Tác giả dùng hành động của con người (“chơi trốn tìm”) để miêu tả sự vật thiên nhiên (“gió”, “sương”), giúp cảnh vật trở nên sinh động, gần gũi và tinh nghịch như trẻ thơ.",
+                evaluate: (ans) => {
+                    const clean = ans.toLowerCase();
+                    if (!clean.trim()) return { score: 0, note: "Chưa làm bài." };
+                    if (clean.includes("nhân hóa")) {
+                        const hasDetail = clean.includes("chơi trốn tìm") || clean.includes("gió") || clean.includes("sương");
+                        if (hasDetail) {
+                            return { score: 1.0, note: "Xuất sắc! Bạn gọi đúng tên phép nhân hóa và chỉ rõ từ ngữ biểu hiện." };
+                        }
+                        return { score: 0.75, note: "Gọi đúng tên biện pháp nhân hóa (0,75đ). Nên chỉ rõ từ ngữ “chơi trốn tìm” để đạt điểm tối đa." };
+                    }
+                    return { score: 0, note: "Chưa đúng. “Gió” biết “chơi trốn tìm cùng sương” là biện pháp tu từ Nhân hóa." };
+                }
+            },
+            {
+                id: 7,
+                title: "Câu 7 (2,0 điểm)",
+                question: "Từ đoạn thơ trên, em hãy viết một đoạn văn (khoảng 3 - 5 câu) nêu suy nghĩ của em về vẻ đẹp của mùa thu.",
+                maxScore: 2.0,
+                rows: 5,
+                placeholder: "Viết đoạn văn từ 3 đến 5 câu (lưu ý viết hoa đầu đoạn, kết thúc bằng dấu chấm)...",
+                sampleAnswer: "Qua đoạn thơ “Chiếc lá mùa thu”, mùa thu hiện lên thật dịu dàng, trong trẻo và tràn đầy sức sống. Không gian mùa thu mang sắc vàng tươi ấm áp của những chiếc lá rơi nhẹ nhàng cùng hương mật ngọt ngào. Không chỉ đẹp ở cảnh sắc, mùa thu còn rộn rã âm thanh của tiếng gió hát ru êm và tiếng chim non ríu rít gọi bầy. Chính tiết trời dịu mát, hiền hòa ấy đã nâng bước cho tuổi thơ thêm vui tươi, hồn nhiên hòa ca cùng hoa lá. Vì thế, mùa thu luôn để lại trong lòng mỗi người những cảm xúc bình yên và yêu mến khó phai.",
+                evaluate: (ans) => {
+                    const text = ans.trim();
+                    if (!text) return { score: 0, note: "Chưa làm bài." };
+                    
+                    // Đếm số câu dựa trên dấu kết thúc câu
+                    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 3);
+                    const count = sentences.length;
+                    const clean = text.toLowerCase();
+                    
+                    const keywords = ["mùa thu", "đẹp", "dịu", "vàng", "lá", "mát", "hiền hòa", "trong trẻo", "bình yên", "yêu"];
+                    const matchCount = keywords.filter(k => clean.includes(k)).length;
+
+                    let score = 0;
+                    let feedback = [];
+
+                    // Chấm hình thức (0.5đ)
+                    if (count >= 3 && count <= 6) {
+                        score += 0.5;
+                        feedback.push(`Đảm bảo dung lượng đoạn văn (${count} câu).`);
+                    } else if (count > 0) {
+                        score += 0.25;
+                        feedback.push(`Hiện tại đoạn văn có ${count} câu (đề yêu cầu khoảng 3-5 câu).`);
+                    }
+
+                    // Chấm nội dung & diễn đạt (1.5đ)
+                    if (matchCount >= 4 && text.length >= 120) {
+                        score += 1.5;
+                        feedback.push("Nội dung cảm nhận sâu sắc, giàu hình ảnh và bám sát ngữ liệu.");
+                    } else if (matchCount >= 2 && text.length >= 60) {
+                        score += 1.0;
+                        feedback.push("Nêu được vẻ đẹp mùa thu nhưng cần khai thác thêm chi tiết gợi cảm từ bài thơ.");
+                    } else {
+                        score += 0.5;
+                        feedback.push("Đoạn văn còn ngắn, ý diễn đạt chưa trọn vẹn.");
+                    }
+
+                    return { score: Math.min(2.0, score), note: feedback.join(" ") };
+                }
+            },
+            {
+                id: 8,
+                title: "Câu 8 (2,0 điểm)",
+                question: "Em hãy nêu một số kỉ niệm đẹp của bản thân gắn bó với mùa thu.",
+                maxScore: 2.0,
+                rows: 5,
+                placeholder: "Chia sẻ chân thành những kỉ niệm đẹp của em vào mùa thu (khai giảng, Trung thu, đi dạo dưới hàng cây lá vàng...)...",
+                sampleAnswer: "Mùa thu luôn gắn liền với những kỉ niệm tuổi thơ tươi đẹp nhất của em. Đáng nhớ nhất là ngày tựu trường đầu thu, khi em được khoác lên mình bộ đồng phục mới, tung tăng bước vào cổng trường rợp bóng cờ hoa dưới bầu trời xanh trong. Bên cạnh đó, em còn nhớ mãi những đêm rằm tháng Tám phá cỗ Trung thu, rước đèn ông sao cùng bạn bè khắp xóm nhỏ. Những khoảnh khắc ấm áp, vui tươi ấy đã khiến mùa thu trở thành mùa đáng mong đợi nhất trong năm của em.",
+                evaluate: (ans) => {
+                    const text = ans.trim();
+                    if (!text) return { score: 0, note: "Chưa làm bài." };
+                    const clean = text.toLowerCase();
+                    
+                    const memoryKeys = ["khai giảng", "tựu trường", "trung thu", "rước đèn", "bánh", "đi học", "nhớ", "kỉ niệm", "kỷ niệm", "bạn bè", "gia đình", "lá vàng", "trăng", "tháng tám", "tháng 9"];
+                    const matchCount = memoryKeys.filter(k => clean.includes(k)).length;
+
+                    if (text.length >= 130 && matchCount >= 2) {
+                        return { score: 2.0, note: "Chia sẻ rất chân thành, giàu cảm xúc và nêu rõ được những kỉ niệm đặc trưng của mùa thu!" };
+                    } else if (text.length >= 70 && matchCount >= 1) {
+                        return { score: 1.5, note: "Bạn đã nêu được kỉ niệm gắn với mùa thu. Có thể kể thêm chi tiết cảm xúc để bài viết sinh động hơn." };
+                    } else if (text.length >= 30) {
+                        return { score: 1.0, note: "Câu trả lời hơi ngắn, bạn nên kể cụ thể hơn một hoạt động hoặc kỉ niệm đáng nhớ của mình." };
+                    }
+                    return { score: 0.5, note: "Trình bày quá sơ sài, chưa nêu rõ kỉ niệm cụ thể." };
+                }
+            }
+        ];
+
+        /**
+         * Render danh sách câu hỏi ra giao diện
+         */
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = examQuestions.map(q => `
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 transition hover:border-amber-300" id="card-q-${q.id}">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-amber-100 text-amber-900 text-xs font-bold rounded-lg">
+                            ${q.title}
+                        </span>
+                        <span id="badge-score-${q.id}" class="hidden px-3 py-1 rounded-lg text-xs font-bold"></span>
+                    </div>
+                    
+                    <p class="text-stone-800 font-medium text-base mb-4 whitespace-pre-line leading-relaxed">${q.question}</p>
+                    
+                    <div>
+                        <label for="ans-${q.id}" class="sr-only">Bài làm câu ${q.id}</label>
+                        <textarea id="ans-${q.id}" rows="${q.rows}" 
+                            placeholder="${q.placeholder}"
+                            class="w-full p-3.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-stone-800 text-sm sm:text-base bg-stone-50/40"></textarea>
+                    </div>
+
+                    <!-- Khung nhận xét & Đáp án gợi ý sau khi chấm -->
+                    <div id="feedback-box-${q.id}" class="hidden mt-4 pt-4 border-t border-dashed border-stone-200 space-y-2.5 text-sm">
+                        <div class="flex items-start space-x-2">
+                            <span class="font-bold text-amber-800 shrink-0">Nhận xét:</span>
+                            <span id="feedback-text-${q.id}" class="text-stone-700"></span>
+                        </div>
+                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5">
+                            <p class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1">Đáp án tham khảo chuẩn:</p>
+                            <p class="text-emerald-950 leading-relaxed">${q.sampleAnswer}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Đồng hồ đếm ngược 45 phút
+         */
+        let timeLeft = 45 * 60;
+        let timerInterval = null;
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showModal("Hết giờ làm bài!", "Thời gian 45 phút đã kết thúc. Hệ thống sẽ tự động chấm bài làm của bạn.", [
+                        { text: "Xem điểm ngay", class: "bg-amber-600 text-white px-4 py-2 rounded-xl font-medium", action: () => { closeModal(); gradeExam(true); } }
+                    ]);
+                    return;
+                }
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Hệ thống Modal tùy chỉnh (không dùng alert/confirm)
+         */
+        function showModal(title, message, buttons) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            const actionsDiv = document.getElementById('modalActions');
+            actionsDiv.innerHTML = '';
+            buttons.forEach(btn => {
+                const buttonEl = document.createElement('button');
+                buttonEl.textContent = btn.text;
+                buttonEl.className = btn.class;
+                buttonEl.onclick = btn.action;
+                actionsDiv.appendChild(buttonEl);
+            });
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        /**
+         * Chấm điểm toàn bộ bài thi
+         */
+        function gradeExam(force = false) {
+            // Kiểm tra xem có câu nào bỏ trống không
+            if (!force) {
+                const unanswered = examQuestions.filter(q => !document.getElementById(`ans-${q.id}`).value.trim());
+                if (unanswered.length > 0) {
+                    showModal(
+                        "Xác nhận nộp bài",
+                        `Bạn còn ${unanswered.length} câu chưa trả lời (Câu ${unanswered.map(u => u.id).join(', ')}). Bạn vẫn muốn nộp bài để chấm điểm chứ?`,
+                        [
+                            { text: "Làm tiếp", class: "px-4 py-2 rounded-xl border border-stone-300 text-stone-700 font-medium hover:bg-stone-100", action: closeModal },
+                            { text: "Vẫn nộp bài", class: "px-4 py-2 rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700", action: () => { closeModal(); gradeExam(true); } }
+                        ]
+                    );
+                    return;
+                }
+            }
+
+            clearInterval(timerInterval);
+            let totalScore = 0;
+
+            examQuestions.forEach(q => {
+                const userAns = document.getElementById(`ans-${q.id}`).value;
+                const result = q.evaluate(userAns);
+                totalScore += result.score;
+
+                // Cập nhật huy hiệu điểm từng câu
+                const badge = document.getElementById(`badge-score-${q.id}`);
+                badge.textContent = `Đạt: ${result.score.toFixed(2).replace(/\.00$/, '.0')} / ${q.maxScore.toFixed(1)} đ`;
+                badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800', 'bg-rose-100', 'text-rose-800');
+                
+                if (result.score === q.maxScore) {
+                    badge.classList.add('bg-emerald-100', 'text-emerald-800');
+                } else if (result.score > 0) {
+                    badge.classList.add('bg-amber-100', 'text-amber-800');
+                } else {
+                    badge.classList.add('bg-rose-100', 'text-rose-800');
+                }
+
+                // Hiển thị nhận xét & đáp án chuẩn
+                document.getElementById(`feedback-text-${q.id}`).textContent = result.note;
+                document.getElementById(`feedback-box-${q.id}`).classList.remove('hidden');
+            });
+
+            // Làm tròn điểm tổng
+            const finalScore = Math.round(totalScore * 100) / 100;
+            document.getElementById('totalScoreDisplay').textContent = finalScore.toFixed(2).replace(/\.00$/, '.0');
+
+            // Cập nhật thông tin thí sinh
+            const name = document.getElementById('studentName').value.trim() || "Học sinh tự do";
+            const cls = document.getElementById('studentClass').value.trim() || "Chưa ghi lớp";
+            document.getElementById('resultStudentInfo').textContent = `Thí sinh: ${name} • Lớp: ${cls}`;
+
+            // Lời phê tổng quát
+            let comment = "";
+            if (finalScore >= 8.5) {
+                comment = "Xuất sắc! Em nắm rất chắc kiến thức đọc hiểu, nhận diện tốt biện pháp tu từ và diễn đạt cảm xúc mượt mà, giàu hình ảnh.";
+            } else if (finalScore >= 6.5) {
+                comment = "Khá tốt! Em hiểu nội dung bài thơ và trả lời đúng các ý trọng tâm. Hãy trau chuốt thêm phần viết đoạn văn để đạt điểm tối đa nhé.";
+            } else if (finalScore >= 5.0) {
+                comment = "Đạt yêu cầu. Em cần đọc kỹ lại các câu hỏi tiếng Việt (thể thơ, từ láy, biện pháp tu từ) và viết đầy đủ câu chữ hơn ở phần tự luận.";
+            } else {
+                comment = "Cần cố gắng nhiều hơn! Em hãy đối chiếu kỹ bài làm của mình với phần đáp án tham khảo bên trên để rút kinh nghiệm cho lần sau nhé.";
+            }
+            document.getElementById('generalFeedback').textContent = comment;
+
+            // Hiển thị bảng tổng kết & cuộn xuống
+            
+            // Tự động lưu sang Bảng Vàng Trang Chủ để khoe điểm
+            const flexRecords = JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
+            flexRecords.unshift({
+                name: `${name} (${cls})`,
+                examTitle: "Ngữ Văn: Chiếc lá mùa thu",
+                score: finalScore,
+                time: new Date().toLocaleString('vi-VN')
+            });
+            localStorage.setItem('examFlexHistory', JSON.stringify(flexRecords.slice(0, 20)));
+
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('hidden');
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        /**
+         * Làm lại bài thi
+         */
+        function confirmReset() {
+            showModal(
+                "Làm lại bài thi?",
+                "Toàn bộ câu trả lời hiện tại sẽ bị xóa và đồng hồ sẽ đặt lại 45 phút.",
+                [
+                    { text: "Hủy", class: "px-4 py-2 rounded-xl border border-stone-300 text-stone-700 font-medium hover:bg-stone-100", action: closeModal },
+                    { text: "Đồng ý làm lại", class: "px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700", action: () => {
+                        closeModal();
+                        examQuestions.forEach(q => {
+                            document.getElementById(`ans-${q.id}`).value = "";
+                            document.getElementById(`badge-score-${q.id}`).classList.add('hidden');
+                            document.getElementById(`feedback-box-${q.id}`).classList.add('hidden');
+                        });
+                        document.getElementById('resultSection').classList.add('hidden');
+                        timeLeft = 45 * 60;
+                        document.getElementById('timer').textContent = "45:00";
+                        startTimer();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                ]
+            );
+        }
+
+        /**
+         * Sao chép toàn bộ bài làm & kết quả vào Clipboard
+         */
+        function copyResultToClipboard() {
+            const name = document.getElementById('studentName').value.trim() || "Học sinh";
+            const cls = document.getElementById('studentClass').value.trim() || "Chưa ghi lớp";
+            const score = document.getElementById('totalScoreDisplay').textContent;
+            
+            let report = `PHIẾU BÀI LÀM & CHẤM ĐIỂM NGỮ VĂN\n`;
+            report += `Họ và tên: ${name} - Lớp: ${cls}\n`;
+            report += `Tổng điểm: ${score} / 10 điểm\n`;
+            report += `----------------------------------------\n`;
+
+            examQuestions.forEach(q => {
+                const ans = document.getElementById(`ans-${q.id}`).value.trim() || "(Bỏ trống)";
+                const badgeText = document.getElementById(`badge-score-${q.id}`).textContent;
+                report += `${q.title} [${badgeText}]:\nTrả lời: ${ans}\n\n`;
+            });
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = report;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            showModal("Đã sao chép!", "Toàn bộ bài làm và kết quả chấm điểm đã được sao chép vào bộ nhớ tạm. Bạn có thể dán (Ctrl+V) để gửi đi ngay.", [
+                { text: "Đóng", class: "px-4 py-2 rounded-xl bg-amber-600 text-white font-medium", action: closeModal }
+            ]);
+        }
+
+        // Khởi tạo khi trang tải xong
+        window.onload = function() {
+            renderQuestions();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
