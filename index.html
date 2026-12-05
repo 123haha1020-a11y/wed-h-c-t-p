@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kho Đề Thi & Bảng Vàng Flex Thành Tích</title>
+  <title>Kho Đề Thi & Góc Flex Điểm</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -16,12 +16,12 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- THANH MENU CỐ ĐỊNH TRÊN CÙNG -->
+  <!-- THANH MENU TRÊN CÙNG -->
   <nav class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <a href="#" onclick="switchMainTab('exams')" class="font-black text-sm sm:text-base tracking-tight flex items-center gap-2">
         <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-2.5 py-0.5 rounded-lg font-black">FLEX ĐIỂM</span>
-        <span class="hidden sm:inline">Kho Đề & Bảng Vàng</span>
+        <span class="hidden sm:inline">Kho Đề & Bảng Khoe</span>
       </a>
       <div class="flex items-center gap-2">
         <button id="navExamsBtn" onclick="switchMainTab('exams')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
@@ -43,16 +43,15 @@
           👑 Thi Thử Cực Chất • Flex Điểm Lấy Le
         </span>
         <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-3 uppercase">
-          Kho Đề Thi Thử & Bảng Vàng Thành Tích
+          Kho Đề Thi Thử & Góc Khoe Thành Tích
         </h1>
         <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto mb-6">
-          Vào chiến đề, chấm điểm tự động rồi tạo ngay thiệp thành tích cực ngầu để đọ trình với bạn bè!
+          Vào làm bài chấm điểm tự động xong qua ngay mục xem điểm chung để flex điểm cực ngầu, không cần gửi link lằng nhằng!
         </p>
 
-        <!-- Nút nổi bật ngay giữa trang chủ để vào Xem Điểm Chung -->
         <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
           <button onclick="switchMainTab('publicScores')" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:scale-105 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/30 transition transform flex items-center gap-2">
-            <span>🔥 VÀO XEM ĐIỂM CHUNG & FLEX THÀNH TÍCH →</span>
+            <span>🔥 VÀO XEM ĐIỂM CHUNG & FLEX NGAY →</span>
           </button>
         </div>
 
@@ -108,7 +107,7 @@
             </div>
             <h2 class="text-lg font-extrabold text-slate-900 mb-2">Đề Kiểm Tra Giữa Học Kì I - Toán 7</h2>
             <p class="text-sm text-slate-600 mb-5 leading-relaxed">
-              Gồm 12 câu Trắc nghiệm (3,0 điểm) và 6 câu Tự luận (7,0 điểm). Nộp bài xong tự động lưu điểm sang Bảng Điểm Chung để flex!
+              Gồm 12 câu Trắc nghiệm (3,0 điểm) và 6 câu Tự luận (7,0 điểm). Nộp bài xong tự động lưu điểm sang góc xem điểm chung để flex!
             </p>
           </div>
           <a href="de-toan.html" class="block w-full text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-md shadow-blue-600/20">
@@ -135,16 +134,16 @@
     </main>
   </div>
 
-  <!-- ==================== TAB 2: XEM ĐIỂM CHUNG & GÓC FLEX CỰC NGẦU ==================== -->
+  <!-- ==================== TAB 2: XEM ĐIỂM CHUNG & FLEX CỰC NGẦU ==================== -->
   <div id="tabPublicScores" class="hidden">
     <main class="max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
 
-      <!-- 1. Góc Flex Thành Tích Cực Ngầu -->
+      <!-- 1. Góc Flex Điểm Cực Ngầu (Không cần link) -->
       <section id="flexZone" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400 shadow-xl space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase">🔥 Góc Flex Thành Tích</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Tạo Thiệp Khoe Điểm "Lấy Le" Cực Ngầu</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Xem Điểm & Đăng Khoe Lấy Le Cực Ngầu</h2>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-slate-500">Màu thiệp:</span>
@@ -157,19 +156,19 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-5 space-y-3">
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">1. Chọn bài đã thi trong danh sách:</label>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Chọn bài thi đã làm để xem/khoe:</label>
               <select id="savedResultSelect" onchange="loadSelectedResult()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold outline-none focus:border-blue-500">
                 <option value="">-- Chưa có bài thi nào --</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">2. Tùy chỉnh thông tin & câu gáy:</label>
-              <input type="text" id="flexName" placeholder="Tên của bạn (VD: Lộc 7/1)" oninput="renderFlexCard()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm mb-2">
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Điền thông tin & câu gáy:</label>
+              <input type="text" id="flexName" placeholder="Tên người khoe (VD: Lộc 7/1)" oninput="renderFlexCard()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm mb-2">
               <div class="grid grid-cols-2 gap-2 mb-2">
                 <input type="text" id="flexSubject" placeholder="Môn / Đề thi" oninput="renderFlexCard()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                 <input type="number" id="flexScore" min="0" max="10" step="0.25" placeholder="Điểm (0-10)" oninput="renderFlexCard()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
               </div>
-              <input type="text" id="flexQuote" placeholder="Câu bình luận lấy le (VD: Đề hơi dễ 😎)" oninput="renderFlexCard()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+              <input type="text" id="flexQuote" placeholder="Câu bình luận lấy le (VD: Đề hơi nhẹ đô 😎)" oninput="renderFlexCard()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
             </div>
           </div>
 
@@ -193,19 +192,16 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
                 <span id="cardTime">📅 Vừa hoàn thành bài thi</span>
-                <span>🔗 Thi thử tại web của mình</span>
+                <span>🔥 Bảng Flex Điểm</span>
               </div>
             </div>
 
             <div class="flex flex-wrap gap-2.5 mt-4">
-              <button onclick="copyFlexLink()" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow transition">
-                🔗 Copy Link Khoe Điểm
+              <button onclick="saveManualFlex()" class="flex-1 min-w-[170px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-slate-950 font-black text-xs sm:text-sm shadow transition">
+                🔥 Đăng Khoe Điểm Lên Bảng
               </button>
-              <button onclick="copyFlexText()" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition">
-                📋 Copy Tin Nhắn Zalo/FB
-              </button>
-              <button onclick="saveManualFlex()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition">
-                💾 Lưu Vào Bảng Chung
+              <button onclick="copyFlexText()" class="flex-1 min-w-[170px] py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition">
+                📋 Copy Tin Nhắn Khoe Điểm
               </button>
             </div>
             <p id="copyToast" class="hidden text-xs font-bold text-emerald-700 mt-2"></p>
@@ -213,37 +209,24 @@
         </div>
       </section>
 
-      <!-- 2. CÔNG CỤ THU THẬP ĐIỂM CỦA BẠN BÈ -->
-      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4">
-        <div>
-          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase">📥 Thu Thập Điểm Bạn Bè</span>
-          <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Gom Link Điểm Của Các Bạn Vào Bảng Xếp Hạng Chung</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Khi bạn bè gửi <strong>Link Khoe Điểm</strong> cho bạn, hãy dán đường link đó vào ô bên dưới để tự động thu thập điểm của bạn ấy vào Bảng Xếp Hạng Chung!
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input type="text" id="collectLinkInput" placeholder="Dán link khoe điểm của bạn bè vào đây (VD: https://.../?n=Minh&s=Toan&d=9.0...)"
-            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600 bg-slate-50">
-          <button onclick="collectFriendScore()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition shrink-0">
-            ➕ Thu Thập Vào Bảng
-          </button>
-        </div>
-        <p id="collectStatus" class="hidden text-xs font-bold"></p>
-      </section>
-
-      <!-- 3. BẢNG XẾP HẠNG ĐIỂM CHUNG -->
-      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <!-- 2. DANH SÁCH NGƯỜI KHOE ĐIỂM CHUNG + KHUNG TÌM KIẾM NGƯỜI KHOE -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-lg sm:text-xl font-black text-slate-900">🏅 Bảng Xếp Hạng Điểm Chung (Xếp Từ Cao Xuống Thấp)</h2>
-            <p class="text-xs text-slate-500">Tự động sắp xếp thứ hạng của bạn và các bạn đã thu thập</p>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">🏅 Danh Sách Khoe Điểm Chung</h2>
+            <p class="text-xs text-slate-500">Bấm vào từng người để xem lại thiệp điểm ngay phía trên</p>
           </div>
           <div class="flex gap-3">
-            <button onclick="exportAllScoresText()" class="text-xs font-bold text-blue-600 hover:underline">📋 Copy toàn bộ bảng điểm</button>
-            <button onclick="clearHistory()" class="text-xs font-bold text-rose-600 hover:underline">🗑️ Xóa bảng</button>
+            <button onclick="exportAllScoresText()" class="text-xs font-bold text-blue-600 hover:underline">📋 Copy bảng điểm</button>
+            <button onclick="clearHistory()" class="text-xs font-bold text-rose-600 hover:underline">🗑️ Xóa danh sách</button>
           </div>
+        </div>
+
+        <!-- Khung tìm kiếm người khoe -->
+        <div class="relative">
+          <input type="text" id="searchFlexerInput" onkeyup="renderLeaderboard()"
+            placeholder="🔍 Tìm tên người khoe điểm, môn học hoặc câu gáy..."
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-amber-500 bg-slate-50 text-sm font-medium outline-none transition">
         </div>
 
         <div id="leaderboardContainer" class="space-y-2.5"></div>
@@ -253,7 +236,7 @@
   </div>
 
   <footer class="mt-auto text-center py-6 text-xs text-slate-400">
-    Hệ thống luyện thi tự động & Bảng điểm chung trực tuyến
+    Hệ thống luyện thi tự động & Góc flex điểm trực tuyến
   </footer>
 
   <script>
@@ -264,7 +247,6 @@
       const tabExams = document.getElementById('tabExams');
       const tabPublic = document.getElementById('tabPublicScores');
       const btnExams = document.getElementById('navExamsBtn');
-      const btnPublic = document.getElementById('navPublicBtn');
 
       if (tabName === 'publicScores') {
         tabExams.classList.add('hidden');
@@ -354,16 +336,17 @@
       return JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
     }
 
-    function populateHistoryUI() {
+    function renderLeaderboard() {
       const list = getSavedHistory();
       document.getElementById('totalScoreCountBadge').textContent = list.length;
 
       const select = document.getElementById('savedResultSelect');
       const leaderboard = document.getElementById('leaderboardContainer');
+      const query = (document.getElementById('searchFlexerInput')?.value || '').toLowerCase().trim();
 
       if (list.length === 0) {
         select.innerHTML = '<option value="">-- Chưa có bài thi nào --</option>';
-        leaderboard.innerHTML = '<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">Chưa có điểm nào trong bảng chung. Hãy làm bài thi thử hoặc dán link điểm của bạn bè vào ô bên trên để thu thập!</div>';
+        leaderboard.innerHTML = '<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">Chưa có ai khoe điểm. Hãy làm bài thi thử hoặc nhập điểm rồi bấm <strong>Đăng Khoe Điểm Lên Bảng</strong>!</div>';
         return;
       }
 
@@ -371,39 +354,60 @@
         `<option value="${idx}">${item.name} — ${item.examTitle} (${item.score}/10)</option>`
       ).join('');
 
-      const sorted = [...list].sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
-      leaderboard.innerHTML = sorted.map((item, rankIdx) => {
+      const sorted = [...list]
+        .map((item, originalIdx) => ({ ...item, originalIdx }))
+        .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+
+      const filtered = query
+        ? sorted.filter(item =>
+            (item.name || '').toLowerCase().includes(query) ||
+            (item.examTitle || '').toLowerCase().includes(query) ||
+            (item.quote || '').toLowerCase().includes(query)
+          )
+        : sorted;
+
+      if (filtered.length === 0) {
+        leaderboard.innerHTML = `<div class="text-sm text-slate-500 bg-slate-50 p-5 rounded-2xl text-center">Không tìm thấy người khoe điểm nào khớp với từ khóa "<strong>${query}</strong>".</div>`;
+        return;
+      }
+
+      leaderboard.innerHTML = filtered.map((item, rankIdx) => {
         let medal = `#${rankIdx + 1}`;
         let rowStyle = "bg-slate-50 border-slate-200";
         if (rankIdx === 0) { medal = "🥇"; rowStyle = "bg-amber-50 border-amber-300"; }
         else if (rankIdx === 1) { medal = "🥈"; rowStyle = "bg-slate-100 border-slate-300"; }
         else if (rankIdx === 2) { medal = "🥉"; rowStyle = "bg-orange-50 border-orange-200"; }
 
+        const safeQuote = (item.quote || '').replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const safeName = (item.name || '').replace(/'/g, "\\'");
+        const safeExam = (item.examTitle || '').replace(/'/g, "\\'");
+        const safeTime = (item.time || '').replace(/'/g, "\\'");
+
         return `
-          <div class="border ${rowStyle} rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div onclick="selectFromLeaderboard('${safeName}', '${safeExam}', ${item.score}, '${safeQuote}', '${safeTime}')"
+            class="cursor-pointer border ${rowStyle} hover:border-amber-500 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 transition">
             <div class="flex items-center gap-3">
               <span class="text-xl font-black w-8 text-center">${medal}</span>
               <div>
                 <div class="font-extrabold text-sm sm:text-base text-slate-900">${item.name}</div>
                 <div class="text-xs text-slate-500">${item.examTitle} • ${item.time}</div>
+                ${item.quote ? `<div class="text-xs italic text-amber-900 mt-1">“${item.quote}”</div>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-3">
               <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-black text-base text-rose-600 shadow-sm">${item.score}/10</span>
-              <button onclick="selectFromSorted('${item.name.replace(/'/g, "\\'")}', '${item.examTitle.replace(/'/g, "\\'")}', ${item.score}, '${item.time}')"
-                class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
-                Khoe thiệp
-              </button>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">Xem thiệp</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function selectFromSorted(name, examTitle, score, time) {
+    function selectFromLeaderboard(name, examTitle, score, quote, time) {
       document.getElementById('flexName').value = name;
       document.getElementById('flexSubject').value = examTitle;
       document.getElementById('flexScore').value = score;
+      document.getElementById('flexQuote').value = quote || '';
       renderFlexCard(time);
       document.getElementById('flexZone').scrollIntoView({ behavior: 'smooth' });
     }
@@ -416,7 +420,7 @@
       document.getElementById('flexName').value = item.name;
       document.getElementById('flexSubject').value = item.examTitle;
       document.getElementById('flexScore').value = item.score;
-      document.getElementById('flexQuote').value = '';
+      document.getElementById('flexQuote').value = item.quote || '';
       renderFlexCard(item.time);
     }
 
@@ -426,96 +430,50 @@
     }
 
     function saveManualFlex() {
-      const name = document.getElementById('flexName').value.trim() || 'Học sinh';
-      const examTitle = document.getElementById('flexSubject').value.trim() || 'Đề thi thử';
+      const name = document.getElementById('flexName').value.trim() || 'Thí Sinh Xuất Sắc';
+      const examTitle = document.getElementById('flexSubject').value.trim() || 'Đề Thi Thử';
       const rawScore = parseFloat(document.getElementById('flexScore').value);
-      if (Number.isNaN(rawScore)) return;
-      const score = Math.min(10, Math.max(0, rawScore));
+      const score = Number.isNaN(rawScore) ? 9.5 : Math.min(10, Math.max(0, rawScore));
+      const quote = document.getElementById('flexQuote').value.trim();
+      const nowStr = new Date().toLocaleString('vi-VN');
 
       const list = getSavedHistory();
       list.unshift({
         name,
         examTitle,
         score,
-        time: new Date().toLocaleString('vi-VN')
+        quote,
+        time: nowStr
       });
       localStorage.setItem('examFlexHistory', JSON.stringify(list.slice(0, 50)));
-      populateHistoryUI();
-      showToast('✅ Đã lưu vào Bảng Xếp Hạng Chung!');
-    }
-
-    function collectFriendScore() {
-      const rawInput = document.getElementById('collectLinkInput').value.trim();
-      const statusEl = document.getElementById('collectStatus');
-      if (!rawInput) return;
-
-      try {
-        const urlObj = new URL(rawInput);
-        const params = urlObj.searchParams;
-        if (!params.has('d')) throw new Error("Không tìm thấy dữ liệu điểm");
-
-        const friendName = params.get('n') || 'Bạn ẩn danh';
-        const friendSub = params.get('s') || 'Đề thi thử';
-        const friendScore = Math.min(10, Math.max(0, parseFloat(params.get('d'))));
-        if (Number.isNaN(friendScore)) throw new Error("Điểm không hợp lệ");
-
-        const list = getSavedHistory();
-        list.unshift({
-          name: friendName,
-          examTitle: friendSub,
-          score: friendScore,
-          time: `Thu thập lúc ${new Date().toLocaleTimeString('vi-VN')}`
-        });
-        localStorage.setItem('examFlexHistory', JSON.stringify(list.slice(0, 50)));
-        populateHistoryUI();
-
-        document.getElementById('collectLinkInput').value = '';
-        statusEl.textContent = `✅ Đã thu thập thành công điểm của ${friendName} (${friendScore}/10) vào Bảng Xếp Hạng!`;
-        statusEl.className = "text-xs font-bold text-emerald-700";
-        statusEl.classList.remove('hidden');
-      } catch (e) {
-        statusEl.textContent = "⚠️ Link không hợp lệ! Hãy dán đúng đường link được tạo từ nút 'Copy Link Khoe Điểm'.";
-        statusEl.className = "text-xs font-bold text-rose-600";
-        statusEl.classList.remove('hidden');
-      }
+      renderLeaderboard();
+      renderFlexCard(nowStr);
+      showToast('🔥 Đã đăng khoe điểm lên danh sách chung!');
     }
 
     function exportAllScoresText() {
       const list = getSavedHistory();
       if (list.length === 0) return;
       const sorted = [...list].sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
-      let text = "🏆 BẢNG XẾP HẠNG ĐIỂM THI THỬ CHUNG:\n";
+      let text = "🏆 BẢNG ĐIỂM THI THỬ CHUNG:\n";
       sorted.forEach((item, idx) => {
         text += `${idx + 1}. ${item.name} — ${item.examTitle}: ${item.score}/10\n`;
       });
       navigator.clipboard.writeText(text).then(() => {
-        showToast('✅ Đã copy toàn bộ bảng xếp hạng để gửi vào nhóm lớp!');
+        showToast('✅ Đã copy toàn bộ bảng điểm!');
       });
     }
 
     function clearHistory() {
       localStorage.removeItem('examFlexHistory');
-      populateHistoryUI();
+      renderLeaderboard();
     }
 
     function showToast(msg) {
       const toast = document.getElementById('copyToast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 4000);
-    }
-
-    function copyFlexLink() {
-      const name = encodeURIComponent(document.getElementById('flexName').value.trim() || 'Thí Sinh Xuất Sắc');
-      const sub = encodeURIComponent(document.getElementById('flexSubject').value.trim() || 'Đề Thi Thử');
-      const score = encodeURIComponent(document.getElementById('flexScore').value || '9.5');
-      const quote = encodeURIComponent(document.getElementById('flexQuote').value.trim() || '');
-      const baseUrl = window.location.origin + window.location.pathname;
-      const shareUrl = `${baseUrl}?n=${name}&s=${sub}&d=${score}&q=${quote}#flexZone`;
-
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast('✅ Đã copy link khoe điểm! Gửi cho bạn bè để họ xem hoặc thu thập vào bảng chung.');
-      });
+      setTimeout(() => toast.classList.add('hidden'), 3500);
     }
 
     function copyFlexText() {
@@ -524,31 +482,15 @@
       const score = document.getElementById('cardScore').textContent;
       const badge = document.getElementById('cardRankBadge').textContent.trim();
       const quote = document.getElementById('cardQuoteDisplay').textContent;
-      const baseUrl = window.location.origin + window.location.pathname;
 
-      const text = `${badge}\n🏆 ${name} vừa đạt ${score} môn ${exam}!\n💬 ${quote}\n👉 Xem điểm & thi thử ngay tại: ${baseUrl}`;
+      const text = `${badge}\n🏆 ${name} vừa đạt ${score} — ${exam}!\n💬 ${quote}`;
       navigator.clipboard.writeText(text).then(() => {
-        showToast('✅ Đã copy tin nhắn khoe điểm! Dán ngay vào Zalo / Messenger nhé.');
+        showToast('✅ Đã copy tin nhắn khoe điểm! Dán ngay để lấy le thôi.');
       });
     }
 
     window.onload = function() {
-      populateHistoryUI();
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('d')) {
-        switchMainTab('publicScores');
-        const sharedName = params.get('n') || 'Bạn bè';
-        const sharedSub = params.get('s') || 'Đề Thi Thử';
-        const sharedScore = parseFloat(params.get('d')) || 9.5;
-
-        document.getElementById('flexName').value = sharedName;
-        document.getElementById('flexSubject').value = sharedSub;
-        document.getElementById('flexScore').value = sharedScore;
-        if (params.get('q')) document.getElementById('flexQuote').value = params.get('q');
-        renderFlexCard('Thành tích được chia sẻ');
-        return;
-      }
+      renderLeaderboard();
 
       if (window.location.hash === '#flexZone') {
         switchMainTab('publicScores');
