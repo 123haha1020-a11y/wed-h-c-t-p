@@ -19,6 +19,12 @@
             font-family: 'Inter', sans-serif;
             background-color: #f4f7fb;
         }
+        /* Sửa lỗi MathJax bị rớt xuống dòng khi kết hợp với Tailwind CSS */
+        mjx-container {
+            display: inline-block !important;
+            margin: 0 2px !important;
+            vertical-align: middle;
+        }
         .math-gradient {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
         }
@@ -198,7 +204,7 @@
 
     <script>
         /**
-         * Dữ liệu 12 câu Trắc Nghiệm (Đã khôi phục công thức chuẩn từ file gốc)
+         * Dữ liệu 12 câu Trắc Nghiệm
          */
         const mcqData = [
             {
@@ -368,7 +374,7 @@
         ];
 
         /**
-         * Dữ liệu 6 câu Tự Luận (Kèm đáp án giải chi tiết và chấm điểm từ khóa thông minh)
+         * Dữ liệu 6 câu Tự Luận
          */
         const essayData = [
             {
@@ -523,12 +529,8 @@
             }
         ];
 
-        // Lưu lựa chọn trắc nghiệm của học sinh
         const userMcqAnswers = {};
 
-        /**
-         * Render 12 câu Trắc Nghiệm
-         */
         function renderMcq() {
             const container = document.getElementById('mcqContainer');
             container.innerHTML = mcqData.map(q => `
@@ -556,9 +558,6 @@
             `).join('');
         }
 
-        /**
-         * Render 6 câu Tự Luận
-         */
         function renderEssay() {
             const container = document.getElementById('essayContainer');
             container.innerHTML = essayData.map(q => `
@@ -586,9 +585,6 @@
             `).join('');
         }
 
-        /**
-         * Chọn đáp án trắc nghiệm
-         */
         let examSubmitted = false;
         function selectMcq(qId, optIdx) {
             if (examSubmitted) return;
@@ -602,9 +598,6 @@
             document.getElementById('answeredCount').textContent = `${Object.keys(userMcqAnswers).length}/12`;
         }
 
-        /**
-         * Đồng hồ 90 phút
-         */
         let timeLeft = 90 * 60;
         let timerInterval = null;
         function startTimer() {
@@ -622,9 +615,6 @@
             }, 1000);
         }
 
-        /**
-         * Modal tùy chỉnh
-         */
         function showModal(title, msg, btns) {
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalMessage').textContent = msg;
@@ -643,9 +633,6 @@
             document.getElementById('customModal').classList.add('hidden');
         }
 
-        /**
-         * Chấm điểm toàn bộ bài Toán 7
-         */
         function gradeMathExam(force = false) {
             if (!force) {
                 const mcqDone = Object.keys(userMcqAnswers).length;
@@ -665,14 +652,12 @@
             examSubmitted = true;
             clearInterval(timerInterval);
 
-            // 1. Chấm Trắc Nghiệm (3.0 điểm)
             let mcqScore = 0;
             mcqData.forEach(q => {
                 const chosen = userMcqAnswers[q.id];
                 const statusBadge = document.getElementById(`mcq-status-${q.id}`);
                 statusBadge.classList.remove('hidden');
 
-                // Tô màu đáp án đúng
                 document.getElementById(`mcq-${q.id}-opt-${q.correct}`).classList.add('option-correct');
 
                 if (chosen === q.correct) {
@@ -689,7 +674,6 @@
                 document.getElementById(`mcq-exp-${q.id}`).classList.remove('hidden');
             });
 
-            // 2. Chấm Tự Luận (7.0 điểm)
             let essayScore = 0;
             essayData.forEach(q => {
                 const ans = document.getElementById(`essay-ans-${q.id}`).value;
@@ -721,7 +705,6 @@
             else fb = "Cần ôn tập thêm! Hãy làm lại đề này sau khi đọc kỹ hướng dẫn giải từng câu bên trên.";
             document.getElementById('generalFeedback').textContent = fb;
 
-            
             // Tự động lưu sang Bảng Vàng Trang Chủ để khoe điểm
             const flexRecords = JSON.parse(localStorage.getItem('examFlexHistory') || '[]');
             flexRecords.unshift({
